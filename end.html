@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红色文化传承网</title>
+    <link rel="stylesheet" href="end.css">
+    <script src="end.js"></script>
+</head>
+
+<body>
+    <!-- 头部和导航栏 -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>江西</h1>
+                &nbsp;红色文化网
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="huoyue">首页</a></li>
+                    <li><a href="#history">红色历史事件</a></li>
+                    <li><a href="#heroes">英雄人物传记</a></li>
+                    <li><a href="#education">红色教育基地</a></li>
+                    <li><a href="#consulting">红色文化咨询</a></li>
+                    <li><a href="#learning">在线学习</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首页内容 -->
+    <section id="home" class="neibian">
+        <!-- 欢迎语和简介区域 -->
+        <div class="hello">
+            <div class="hello-content">
+                <h1>传承红色基因，弘扬革命精神</h1>
+                <a href="#history" class="cta-button">开始探索红色文化</a>
+            </div>
+        </div>
+
+        <!-- 轮播图区域 -->
+        <div class="carousel-section">
+            <h2 class="section-title">活动与亮点</h2>
+
+            <div class="carousel-container">
+                <div class="carousel">
+                    <!-- 轮播图1 -->
+                    <div class="carousel-item">
+                        <img src="./img/zp1.jpg" alt="红色文化亮点" class="carousel-img" alt="图1">
+                        <div class="carousel-caption">
+                            <h3>江西赣州</h3>
+                            <p>非遗民俗展演为假期添喜庆</p>
+                        </div>
+                    </div>
+
+                    <!-- 轮播图2 -->
+                    <div class="carousel-item">
+                        <img src="./img/zp2.jpg" alt="红色教育活动" class="carousel-img" alt="图2">
+                        <div class="carousel-caption">
+                            <h3>江西省</h3>
+                            <p>文化旅游创意产品大赛</p>
+                        </div>
+                    </div>
+
+                    <!-- 轮播图3 -->
+                    <div class="carousel-item">
+                        <img src="./img/zp3.jpg" alt="红色旅游推荐" class="carousel-img" alt="图3">
+                        <div class="carousel-caption">
+                            <h3>文化的力量</h3>
+                            <p>江西省文化强省建设推进大会</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 轮播图控制按钮 -->
+                <button class="carousel-btn prev">&lt</button>
+                <button class="carousel-btn next">&gt</button>
+
+                <!-- 轮播图指示器 -->
+                <div class="carousel-indicators">
+                    <div class="indicator huoyue" data-index="0"></div>
+                    <div class="indicator" data-index="1"></div>
+                    <div class="indicator" data-index="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="history" class="neibian content-module">
+        <div class="module-container">
+            <h2 class="module-title">红色历史事件</h2>
+            <div class="module-content">
+                <div class="shell">
+                    <div class="shell_body">
+                        <div class="button">
+                            <div class="prev"><i class="iconfont icon-backward_filled"></i></div>
+                            <div class="next"><i class="iconfont icon-forward_filled"></i></div>
+                        </div>
+                        <div class="shell_slider">
+                            <div class="item">
+                                <div class="frame">
+                                    <div class="box front">
+                                        <h1>1922</h1>
+                                        <span>安源煤矿工人大罢工</span>
+                                    </div>
+                                    <div class="box left"></div>
+                                    <div class="box right"></div>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <div class="frame">
+                                    <div class="box front">
+                                        <h1>1927-1930</h1>
+                                        <span>武装斗争开端</span>
+                                    </div>
+                                    <div class="box left"></div>
+                                    <div class="box right"></div>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <div class="frame">
+                                    <div class="box front">
+                                        <h1>1931-1934</h1>
+                                        <span>苏区建设高峰</span>
+                                    </div>
+                                    <div class="box left"></div>
+                                    <div class="box right"></div>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <div class="frame">
+                                    <div class="box front">
+                                        <h1>1934-1936</h1>
+                                        <span>长征与精神淬炼</span>
+                                    </div>
+                                    <div class="box left"></div>
+                                    <div class="box right"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="heroes" class="neibian content-module">
+        <div class="module-container">
+            <h2 class="module-title">英雄人物传记</h2>
+            <div class="module-content">
+                <!-- 抽屉式轮播图容器 -->
+                <div class="heroes-drawer-container">
+                    <!-- 左侧导航 -->
+                    <div class="heroes-drawer-nav">
+                        <div class="heroes-drawer-buttons">
+                            <div class="heroes-drawer-item active">
+                                <button class="heroes-nav-btn active" onclick="heroesSlideTo(1)">
+                                    周复
+                                    <span class="heroes-nav-number">1</span>
+                                </button>
+                            </div>
+                            <div class="heroes-drawer-item">
+                                <button class="heroes-nav-btn" onclick="heroesSlideTo(2)">
+                                    朱赤
+                                    <span class="heroes-nav-number">2</span>
+                                </button>
+                            </div>
+                            <div class="heroes-drawer-item">
+                                <button class="heroes-nav-btn" onclick="heroesSlideTo(3)">
+                                    符竹庭
+                                    <span class="heroes-nav-number">3</span>
+                                </button>
+                            </div>
+                            <div class="heroes-drawer-item">
+                                <button class="heroes-nav-btn" onclick="heroesSlideTo(4)">
+                                    赖传湘
+                                    <span class="heroes-nav-number">4</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧内容 -->
+                    <div class="heroes-drawer-content">
+                        <div class="heroes-content-track">
+                            <div class="heroes-track-indicator"></div>
+                        </div>
+                        <div class="heroes-cards-container">
+                            <!-- 卡片1 -->
+                            <div id="heroes-card1" class="heroes-card">
+                                <div class="heroes-card-title">周复</div>
+                                <div class="heroes-card-description">
+                                    周复(1901—1943)，江西临川人。黄埔军校第三期毕业，后赴日本明治大学学习。抗日战争全面爆发后，任第一战区政治部中将主任。1939年，任鲁苏战区政治部中将主任。1940年，主持创办《阵中日报》，兼社长。1943年2月，率部驻守鲁东安丘西南，20日在张家沟西南城顶山与日军展开激战，伤亡惨重，陷入重围，21日晨亲率敢死队奋勇冲杀，壮烈牺牲。
+                                </div>
+                                <div class="heroes-card-image">
+                                    <img src="./img/周复.png" alt="周复">
+                                </div>
+                            </div>
+
+                            <!-- 卡片2 -->
+                            <div id="heroes-card2" class="heroes-card">
+                                <div class="heroes-card-title">朱赤</div>
+                                <div class="heroes-card-description">
+                                    朱赤(1900—1937)，江西修水人。毕业于黄埔军校第三期步兵科。参加过北伐战争。1932年1月，参加淞沪抗战。后任团长。1937年8月，参加淞沪会战时，因战功晋升为陆军第八十八师第二六二旅少将旅长;12月，率部参加南京保卫战。12月11日，所部与日军主力激战，亲率敢死队与敌肉搏，保住了阵地;12日晨，日军猛攻雨花台阵地，又率部拼死抵抗，后与大部官兵在阵地壮烈殉国。
+                                </div>
+                                <div class="heroes-card-image">
+                                    <img src="./img/朱赤.png" alt="朱赤">
+                                </div>
+                            </div>
+
+                            <!-- 卡片3 -->
+                            <div id="heroes-card3" class="heroes-card">
+                                <div class="heroes-card-title">符竹庭</div>
+                                <div class="heroes-card-description">
+                                    符竹庭(1912-1943.11.26)，原名符宗仔，江西省广昌县人。1912年出生于江西省广昌县头陂镇边界村。家境贫寒，父母去世，靠祖母帮人做针线活的微薄收入维持生计。1927年秋，参加了游击队，并加入共产主义青年团。1928年参加了工农红军，曾任红一军团第二师政治部主任、八路军一一五师教导二旅政委，滨海区政委，1943年11月26日，在滨海军区机关驻地——赣榆县西北的黑林乡马旦头村遭遇日军，不幸身负重伤，经抢救无效牺牲，年仅31岁，安葬于江苏省赣榆县抗日山烈士陵园。
+                                </div>
+                                <div class="heroes-card-image">
+                                    <img src="./img/符竹亭.png" alt="符竹庭">
+                                </div>
+                            </div>
+
+                            <!-- 卡片4 -->
+                            <div id="heroes-card4" class="heroes-card">
+                                <div class="heroes-card-title">赖传湘</div>
+                                <div class="heroes-card-description">
+                                    赖传湘，号镇之，1903年农历正月二十日出生于江西南康县东山乡马草村。兄弟4人，镇之排行第三，大哥传鸿、二哥传宾、四弟传江。传湘父母务农，家境颇贫，但仍望子成龙，省吃俭用让三个儿子读书。三子中只有传湘勤奋好学，成绩名列前茅。因而，父母就仅让传湘一人继续学业。后任国民革命军第190师中将副师长。1941年9月24日，在第二次长沙会战湖南梁家段同日军激战时，壮烈殉国。
+                                </div>
+                                <div class="heroes-card-image">
+                                    <img src="./img/赖传湘.png" alt="赖传湘">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="neibian content-module">
+        <div class="module-container">
+            <h2 class="module-title">红色教育基地</h2>
+            <div class="module-content">
+                <!-- 手风琴展示容器 -->
+                <div class="shoufengqin-container">
+                    <!-- 项目1 -->
+                    <div class="shoufengqin-item">
+                        <div class="shoufengqin-number">1</div>
+                        <div class="shoufengqin-image-container">
+                            <img src="./img/井冈山.jpg" alt="井冈山革命根据地">
+                        </div>
+                        <div class="shoufengqin-content">
+                            <div class="shoufengqin-title-container">
+                                <span class="shoufengqin-title">井冈山会师纪念馆</span>
+                            </div>
+                            <div class="shoufengqin-details">
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">开放时间：</span>
+                                    <span class="shoufengqin-detail-value">08:00-17:30(全年开放)</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">门票价格：</span>
+                                    <span class="shoufengqin-detail-value">免费（部分景点需预约）</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">特色：</span>
+                                    <span class="shoufengqin-detail-value">
+                                        <span class="shoufengqin-feature-tag">革命摇篮</span>
+                                        <span class="shoufengqin-feature-tag">红色圣地</span>
+                                        <span class="shoufengqin-feature-tag">5A景区</span>
+                                    </span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">介绍：</span>
+                                    <span class="shoufengqin-detail-value">中国革命的摇篮，毛泽东、朱德等老一辈革命家在此创建了第一个农村革命根据地。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 项目2 -->
+                    <div class="shoufengqin-item">
+                        <div class="shoufengqin-number">2</div>
+                        <div class="shoufengqin-image-container">
+                            <img src="./img/延安.jpg" alt="延安革命纪念馆">
+                        </div>
+                        <div class="shoufengqin-content">
+                            <div class="shoufengqin-title-container">
+                                <span class="shoufengqin-title">延安革命纪念馆</span>
+                            </div>
+                            <div class="shoufengqin-details">
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">开放时间：</span>
+                                    <span class="shoufengqin-detail-value">09:00-17:00(周一闭馆)</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">门票价格：</span>
+                                    <span class="shoufengqin-detail-value">免费（凭身份证入馆）</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">特色：</span>
+                                    <span class="shoufengqin-detail-value">
+                                        <span class="shoufengqin-feature-tag">革命圣地</span>
+                                        <span class="shoufengqin-feature-tag">中央驻地</span>
+                                        <span class="shoufengqin-feature-tag">文物丰富</span>
+                                    </span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">介绍：</span>
+                                    <span class="shoufengqin-detail-value">中共中央在延安时期的革命活动中心，展示了延安时期党的光辉历程和伟大成就。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 项目3 -->
+                    <div class="shoufengqin-item">
+                        <div class="shoufengqin-number">3</div>
+                        <div class="shoufengqin-image-container">
+                            <img src="./img/西柏坡.jpg" alt="西柏坡纪念馆">
+                        </div>
+                        <div class="shoufengqin-content">
+                            <div class="shoufengqin-title-container">
+                                <span class="shoufengqin-title">西柏坡纪念馆</span>
+                            </div>
+                            <div class="shoufengqin-details">
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">开放时间：</span>
+                                    <span class="shoufengqin-detail-value">08:30-17:00(节假日正常开放)</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">门票价格：</span>
+                                    <span class="shoufengqin-detail-value">免费（讲解服务需预约）</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">特色：</span>
+                                    <span class="shoufengqin-detail-value">
+                                        <span class="shoufengqin-feature-tag">最后一个农村指挥所</span>
+                                        <span class="shoufengqin-feature-tag">三大战役指挥地</span>
+                                        <span class="shoufengqin-feature-tag">七届二中全会</span>
+                                    </span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">介绍：</span>
+                                    <span class="shoufengqin-detail-value">解放战争时期中共中央所在地，党中央在此指挥了三大战役，召开了七届二中全会。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 项目4 -->
+                    <div class="shoufengqin-item">
+                        <div class="shoufengqin-number">4</div>
+                        <div class="shoufengqin-image-container">
+                            <img src="./img/南昌八一起义.jpg" alt="南昌八一起义纪念馆">
+                        </div>
+                        <div class="shoufengqin-content">
+                            <div class="shoufengqin-title-container">
+                                <span class="shoufengqin-title">南昌八一起义纪念馆</span>
+                            </div>
+                            <div class="shoufengqin-details">
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">开放时间：</span>
+                                    <span class="shoufengqin-detail-value">09:00-17:30(16:30停止入馆)</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">门票价格：</span>
+                                    <span class="shoufengqin-detail-value">免费（需提前预约）</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">特色：</span>
+                                    <span class="shoufengqin-detail-value">
+                                        <span class="shoufengqin-feature-tag">军旗升起的地方</span>
+                                        <span class="shoufengqin-feature-tag">革命军事主题</span>
+                                        <span class="shoufengqin-feature-tag">互动体验</span>
+                                    </span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">介绍：</span>
+                                    <span class="shoufengqin-detail-value">纪念南昌起义这一中国共产党独立领导武装斗争的开端，是人民军队诞生的标志。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 项目5 -->
+                    <div class="shoufengqin-item">
+                        <div class="shoufengqin-number">5</div>
+                        <div class="shoufengqin-image-container">
+                            <img src="./img/遵义.jpg" alt="遵义会议纪念馆">
+                        </div>
+                        <div class="shoufengqin-content">
+                            <div class="shoufengqin-title-container">
+                                <span class="shoufengqin-title">遵义会议纪念馆</span>
+                            </div>
+                            <div class="shoufengqin-details">
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">开放时间：</span>
+                                    <span class="shoufengqin-detail-value">08:30-17:00(全年开放)</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">门票价格：</span>
+                                    <span class="shoufengqin-detail-value">免费（凭身份证参观）</span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">特色：</span>
+                                    <span class="shoufengqin-detail-value">
+                                        <span class="shoufengqin-feature-tag">历史转折点</span>
+                                        <span class="shoufengqin-feature-tag">会议旧址</span>
+                                        <span class="shoufengqin-feature-tag">4A景区</span>
+                                    </span>
+                                </div>
+                                <div class="shoufengqin-detail-item">
+                                    <span class="shoufengqin-detail-label">介绍：</span>
+                                    <span
+                                        class="shoufengqin-detail-value">遵义会议是中国共产党历史上一个生死攸关的转折点，确立了毛泽东同志在党和红军中的领导地位。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教育基地介绍文字 -->
+                <div style="font-size: 18px; line-height: 1.8; color: #555; text-align: center; padding-top: 20px;">
+                    <p>红色教育基地是传承红色基因、弘扬革命精神的重要场所。通过参观学习，我们可以深入了解中国共产党领导中国人民进行革命斗争的光辉历程，感受革命先辈的崇高精神，激励我们不忘初心、牢记使命。</p>
+                    <p>以上展示的五个红色教育基地分别代表了不同历史时期的重要革命事件和地点，是开展爱国主义教育和革命传统教育的生动教材。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="consulting" class="neibian content-module">
+        <div class="module-container">
+            <h2 class="module-title">红色文化咨询</h2>
+            <div class="module-content">
+                <!-- 咨询主容器 -->
+                <div class="consult-container">
+                    <!-- 搜索区域 -->
+                    <div class="consult-search-area">
+                        <!-- 分类筛选 -->
+                        <div class="consult-categories">
+                            <button class="consult-category-btn active" data-category="all">
+                                📚 全部咨询
+                            </button>
+                            <button class="consult-category-btn" data-category="history">
+                                🏛️ 历史事件咨询
+                            </button>
+                            <button class="consult-category-btn" data-category="education">
+                                🎓 教育基地咨询
+                            </button>
+                            <button class="consult-category-btn" data-category="tour">
+                                🚌 红色旅游咨询
+                            </button>
+                            <button class="consult-category-btn" data-category="learning">
+                                📖 学习资料咨询
+                            </button>
+                            <button class="consult-category-btn" data-category="other">
+                                💬 其他咨询
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 咨询卡片网格 -->
+                    <div class="consult-cards-grid">
+                        <!-- 卡片1 -->
+                        <div class="consult-card" data-category="education" data-keywords="井冈山 参观 预约">
+                            <div class="consult-card-inner">
+                                <div class="consult-card-front">
+                                    <div class="consult-card-icon">🏛️</div>
+                                    <h4 class="consult-card-title">如何预约参观井冈山革命博物馆？</h4>
+                                    <span class="consult-card-category">教育基地咨询</span>
+                                    <p class="consult-card-hint">点击查看<span>详细解答</span></p>
+                                </div>
+                                <div class="consult-card-back">
+                                    <h4 class="consult-answer-title">井冈山革命博物馆参观指南</h4>
+                                    <div class="consult-answer-content">
+                                        <p><strong>预约方式：</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li>官方网站预约：访问井冈山革命博物馆官网</li>
+                                            <li>微信公众号：关注"井冈山革命博物馆"公众号</li>
+                                            <li>电话预约:0796-655-XXXX</li>
+                                        </ul>
+                                        <p><strong>开放时间：</strong>08:30-17:00(周一闭馆)</p>
+                                        <p><strong>建议游览时间：</strong>2-3小时</p>
+                                        <p><strong>温馨提示：</strong>请提前1-3天预约,节假日建议提前一周预约。</p>
+                                    </div>
+                                    <div class="consult-contact-info">
+                                        <div class="consult-contact-item">
+                                            <span class="consult-contact-icon">🏛️</span>
+                                            <span>地址：江西省井冈山市茨坪镇</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片2 -->
+                        <div class="consult-card" data-category="history" data-keywords="南昌起义 历史意义">
+                            <div class="consult-card-inner">
+                                <div class="consult-card-front">
+                                    <div class="consult-card-icon">🎖️</div>
+                                    <h4 class="consult-card-title">南昌起义的历史意义是什么？</h4>
+                                    <span class="consult-card-category">历史事件咨询</span>
+                                    <p class="consult-card-hint">点击查看<span>详细解答</span></p>
+                                </div>
+                                <div class="consult-card-back">
+                                    <h4 class="consult-answer-title">南昌起义的历史意义</h4>
+                                    <div class="consult-answer-content">
+                                        <p><strong>南昌起义的历史意义：</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li><strong>打响了武装反抗的第一枪：</strong>南昌起义是中国共产党独立领导武装斗争的开始</li>
+                                            <li><strong>创建了人民军队：</strong>起义部队后来成为红军的重要力量</li>
+                                            <li><strong>确立了武装斗争方针：</strong>为后来的革命战争积累了宝贵经验</li>
+                                        </ul>
+                                        <p><strong>学习建议：</strong>建议阅读《南昌起义史》、《中国共产党简史》等相关书籍，或参观南昌八一起义纪念馆。</p>
+                                    </div>
+                                    <div class="consult-contact-info">
+                                        <div class="consult-contact-item">
+                                            <span class="consult-contact-icon">📚</span>
+                                            <span>推荐书籍：《南昌起义史》、《中国共产党简史》</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片3 -->
+                        <div class="consult-card" data-category="tour" data-keywords="红色旅游 线路推荐">
+                            <div class="consult-card-inner">
+                                <div class="consult-card-front">
+                                    <div class="consult-card-icon">🚌</div>
+                                    <h4 class="consult-card-title">江西有哪些经典红色旅游线路？</h4>
+                                    <span class="consult-card-category">红色旅游咨询</span>
+                                    <p class="consult-card-hint">点击查看<span>详细解答</span></p>
+                                </div>
+                                <div class="consult-card-back">
+                                    <h4 class="consult-answer-title">江西经典红色旅游线路推荐</h4>
+                                    <div class="consult-answer-content">
+                                        <p><strong>经典线路一：井冈山革命圣地游</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li>井冈山革命博物馆 -> 黄洋界 -> 八角楼 -> 龙潭瀑布</li>
+                                            <li>建议天数:3-4天</li>
+                                            <li>特色：革命摇篮，自然风光</li>
+                                        </ul>
+                                        <p><strong>经典线路二：南昌红色记忆游</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li>南昌八一起义纪念馆 -> 新四军军部旧址 -> 江西省革命烈士纪念堂</li>
+                                            <li>建议天数:2天</li>
+                                            <li>特色：军旗升起的地方</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片4 -->
+                        <div class="consult-card" data-category="learning" data-keywords="学习资料 党史">
+                            <div class="consult-card-inner">
+                                <div class="consult-card-front">
+                                    <div class="consult-card-icon">📖</div>
+                                    <h4 class="consult-card-title">有哪些适合青少年学习的红色文化资料？</h4>
+                                    <span class="consult-card-category">学习资料咨询</span>
+                                    <p class="consult-card-hint">点击查看<span>详细解答</span></p>
+                                </div>
+                                <div class="consult-card-back">
+                                    <h4 class="consult-answer-title">青少年红色文化学习资料推荐</h4>
+                                    <div class="consult-answer-content">
+                                        <p><strong>适合青少年的红色文化资料：</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li><strong>书籍类：</strong>《少年英雄故事集》、《红色家书》、《写给青少年的党史》</li>
+                                            <li><strong>影视类：</strong>《闪闪的红星》、《小兵张嘎》、《长征》动画片</li>
+                                            <li><strong>在线资源：</strong>中国红色文化网、学习强国红色专题</li>
+                                            <li><strong>实践活动：</strong>红色教育基地参观、革命故事演讲比赛</li>
+                                        </ul>
+                                    </div>
+                                    <div class="consult-contact-info">
+                                        <div class="consult-contact-item">
+                                            <span class="consult-contact-icon">🌐</span>
+                                            <span>推荐网站：中国红色文化网、学习强国平台</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片5 -->
+                        <div class="consult-card" data-category="other" data-keywords="活动组织 志愿服务">
+                            <div class="consult-card-inner">
+                                <div class="consult-card-front">
+                                    <div class="consult-card-icon">🤝</div>
+                                    <h4 class="consult-card-title">如何组织红色文化志愿服务活动？</h4>
+                                    <span class="consult-card-category">其他咨询</span>
+                                    <p class="consult-card-hint">点击查看<span>详细解答</span></p>
+                                </div>
+                                <div class="consult-card-back">
+                                    <h4 class="consult-answer-title">红色文化志愿服务活动组织指南</h4>
+                                    <div class="consult-answer-content">
+                                        <p><strong>组织步骤：</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li><strong>确定主题：</strong>如"传承红色基因，服务革命老区"</li>
+                                            <li><strong>联系基地：</strong>与红色教育基地协商志愿服务内容</li>
+                                            <li><strong>招募志愿者：</strong>通过学校、社区、社会组织招募</li>
+                                            <li><strong>培训准备：</strong>进行红色文化知识和志愿服务技能培训</li>
+                                            <li><strong>活动实施：</strong>有序开展讲解、引导、维护等服务</li>
+                                            <li><strong>总结反馈：</strong>收集反馈，总结经验</li>
+                                        </ul>
+                                    </div>
+                                    <div class="consult-contact-info">
+                                        <div class="consult-contact-item">
+                                            <span class="consult-contact-icon">📞</span>
+                                            <span>志愿服务咨询：江西省志愿者协会 0791-12355</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片6 -->
+                        <div class="consult-card" data-category="education" data-keywords="研学 学生团体">
+                            <div class="consult-card-inner">
+                                <div class="consult-card-front">
+                                    <div class="consult-card-icon">🎒</div>
+                                    <h4 class="consult-card-title">学校组织红色研学活动需要注意什么？</h4>
+                                    <span class="consult-card-category">教育基地咨询</span>
+                                    <p class="consult-card-hint">点击查看<span>详细解答</span></p>
+                                </div>
+                                <div class="consult-card-back">
+                                    <h4 class="consult-answer-title">学校红色研学活动组织要点</h4>
+                                    <div class="consult-answer-content">
+                                        <p><strong>前期准备：</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li><strong>制定详细计划：</strong>包括行程、时间、内容、预算等</li>
+                                            <li><strong>安全预案：</strong>制定安全预案，购买保险</li>
+                                            <li><strong>联系协调：</strong>与教育基地、交通、住宿等提前联系</li>
+                                            <li><strong>学生准备：</strong>进行行前教育，明确纪律要求</li>
+                                        </ul>
+                                        <p><strong>活动内容设计：</strong></p>
+                                        <ul class="consult-answer-list">
+                                            <li>参观革命遗址和纪念馆</li>
+                                            <li>聆听革命故事和专题讲座</li>
+                                            <li>组织讨论和心得分享</li>
+                                            <li>开展相关主题实践活动</li>
+                                        </ul>
+                                        <p><strong>特别提醒：</strong>研学活动应以教育为主，避免形式主义，注重实效。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="learning" class="neibian content-module">
+        <div class="module-container">
+            <h2 class="module-title">在线学习</h2>
+            <div class="module-content">
+                <!-- 扇形图主容器 -->
+                <div class="study-container">
+                    <div class="study-pie-container">
+                        <!-- 扇形图SVG区域 -->
+                        <svg class="study-pie-chart" width="600" height="600" viewBox="0 0 600 600">
+                            <!-- 扇形图路径（通过JS动态生成） -->
+                            <g class="study-pie-slices"></g>
+
+                            <!-- 中心圆形区域 -->
+                            <circle class="study-center-circle" cx="300" cy="300" r="120" fill="#8B0000"></circle>
+                            <text class="study-center-text" x="300" y="300" text-anchor="middle" dy="5" fill="white">
+                                点击扇形<br />开始学习
+                            </text>
+
+                            <!-- 图例 -->
+                            <g class="study-legend" transform="translate(500, 100)"></g>
+                        </svg>
+                    </div>
+
+                    <!-- 学习内容展示区域 -->
+                    <div class="study-content-panel">
+                        <div class="study-content-header">
+                            <h3 class="study-content-title">红色文化学习</h3>
+                            <button class="study-close-btn">×</button>
+                        </div>
+                        <div class="study-content-body">
+                            <div class="study-default-content">
+                                <h4>选择学习方向</h4>
+                                <p>点击左侧扇形图中的任意区域，开始相关内容的在线学习。</p>
+                                <div class="study-tips">
+                                    <p><strong>学习提示：</strong></p>
+                                    <ul>
+                                        <li>每个扇形代表一个学习模块</li>
+                                        <li>点击扇形查看详细学习内容</li>
+                                        <li>支持在线视频、文档、测试等多种学习形式</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="study-dynamic-content">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="footer-shang">
+        <!--留言板功能-->
+        <div class="message_board">
+            <div class="footer-item-header">
+                <span class="footer-icon">💬</span>
+                <h3>留言板</h3>
+            </div>
+            <div class="footer-item-content">
+                <p>留下您的红色文化学习心得</p>
+            </div>
+            <div class="footer-item-footer">
+                <button class="footer-btn" disabled>暂未开放</button>
+            </div>
+        </div>
+
+        <!--意见箱功能-->
+        <div class="suggestion_box">
+            <div class="footer-item-header">
+                <span class="footer-icon">📮</span>
+                <h3>意见箱</h3>
+            </div>
+            <div class="footer-item-content">
+                <p>提出宝贵建议，帮助我们改进</p>
+            </div>
+            <div class="footer-item-footer">
+                <button class="footer-btn" disabled>暂未开放</button>
+            </div>
+        </div>
+    </div>
+</body>
