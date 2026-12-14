@@ -3,6 +3,8 @@
 > 一个零框架、零依赖的单页主题站，用原生 HTML / CSS / JavaScript 呈现江西红色历史脉络。
 > 重点不在内容堆砌，而在**用原生 CSS 与 JS 手写多种形态的交互组件**。
 
+🔗 **在线预览**：https://linghuqiantao.github.io/RedCultureWebsite/
+
 ---
 
 ## 项目简介

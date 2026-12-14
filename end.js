@@ -518,7 +518,12 @@
 
     /* 页面数据由后端（Node + SQLite）注入；以文件方式直接打开时为空，退回内置内容 */
     const SITE_DATA = window.__SITE_DATA__ || null;
-    const ONLINE = location.protocol === 'http:' || location.protocol === 'https:';
+    /*
+     * 是否连上了本项目自己的服务。
+     * 不能只看协议：GitHub Pages 这类静态托管同样是 https，但没有 /api/progress，
+     * 直接判断会导致每次记录进度都打一个 404。有注入数据才算真正在线。
+     */
+    const ONLINE = Boolean(SITE_DATA) && (location.protocol === 'http:' || location.protocol === 'https:');
 
     const STATIC_STUDY_DATA = [
         {
