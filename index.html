@@ -5,6 +5,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="江西红色文化传承网：红色历史事件、英雄人物传记、红色教育基地、文化咨询与在线学习。">
+    <!--
+        显示比例自适应。
+        页面按约 2550px 的 CSS 视口调过效果，在 150% 系统缩放的屏幕上用 100% 浏览器缩放会偏大。
+        这里按视口宽度换算显示比例：视口在 1200px 以上时 zoom = 视口 / 2550（夹在 0.67 ~ 1），
+        效果与手动把浏览器缩放到 67% 一致；窄屏和移动端保持 100%。
+        调试时可用 ?zoom=0.8 临时覆盖。
+        放在样式表之前执行，避免先按 100% 画一帧再跳变。
+    -->
+    <script>
+        (function () {
+            var DEFAULT_ZOOM = 0.67;
+            var TARGET_WIDTH = 2550;
+
+            function computeZoom() {
+                var param = new URLSearchParams(window.location.search).get('zoom');
+                if (param !== null) {
+                    return parseFloat(param);
+                }
+                try {
+                    var saved = localStorage.getItem('redculture:zoom');
+                    if (saved) {
+                        return parseFloat(saved);
+                    }
+                } catch (e) { /* 隐私模式等场景忽略 */ }
+                var w = window.innerWidth || document.documentElement.clientWidth;
+                if (w < 1200) {
+                    return 1;
+                }
+                return Math.min(1, Math.max(DEFAULT_ZOOM, w / TARGET_WIDTH));
+            }
+
+            function applyZoom() {
+                var z = computeZoom();
+                if (!isFinite(z) || z <= 0) {
+                    z = 1;
+                }
+                document.documentElement.style.zoom = String(z);
+            }
+
+            applyZoom();
+
+            /*
+             * 只在真正的窗口尺寸变化时重算。
+             * 浏览器缩放（Ctrl + 滚轮 / Ctrl + 加减）同样会触发 resize，
+             * 若每次都重算，会把用户手动设置的缩放"抵消"掉，影响可读性。
+             * devicePixelRatio 变化是浏览器缩放的信号，此时跳过。
+             */
+            var baseDpr = window.devicePixelRatio || 1;
+            window.addEventListener('resize', function () {
+                if (Math.abs((window.devicePixelRatio || 1) - baseDpr) > 0.01) {
+                    return;
+                }
+                applyZoom();
+            });
+        })();
+    </script>
     <meta name="theme-color" content="#8B0000">
     <title>红色文化传承网</title>
     <link rel="stylesheet" href="end.css">
