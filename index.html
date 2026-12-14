@@ -4,22 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="江西红色文化传承网：红色历史事件、英雄人物传记、红色教育基地、文化咨询与在线学习。">
+    <meta name="theme-color" content="#8B0000">
     <title>红色文化传承网</title>
     <link rel="stylesheet" href="end.css">
-    <script src="end.js"></script>
+    <!-- defer：不阻塞解析，DOM 就绪后按顺序执行 -->
+    <script src="end.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#history">跳转到主要内容</a>
+
     <!-- 头部和导航栏 -->
     <header>
         <div class="header-container">
             <div class="logo">
-                <h1>江西</h1>
-                &nbsp;红色文化网
+                <span class="logo-brand">江西</span>
+                <span class="logo-text">红色文化网</span>
             </div>
-            <nav>
+            <nav aria-label="主导航">
                 <ul>
-                    <li><a href="#home" class="huoyue">首页</a></li>
+                    <li><a href="#home" class="huoyue" aria-current="true">首页</a></li>
                     <li><a href="#history">红色历史事件</a></li>
                     <li><a href="#heroes">英雄人物传记</a></li>
                     <li><a href="#education">红色教育基地</a></li>
@@ -32,13 +37,6 @@
 
     <!-- 首页内容 -->
     <section id="home" class="neibian">
-        <!-- 欢迎语和简介区域 -->
-        <div class="hello">
-            <div class="hello-content">
-                <h1>传承红色基因，弘扬革命精神</h1>
-                <a href="#history" class="cta-button">开始探索红色文化</a>
-            </div>
-        </div>
 
         <!-- 轮播图区域 -->
         <div class="carousel-section">
@@ -48,7 +46,8 @@
                 <div class="carousel">
                     <!-- 轮播图1 -->
                     <div class="carousel-item">
-                        <img src="./img/zp1.jpg" alt="红色文化亮点" class="carousel-img">
+                        <img src="./img/zp1.jpg" alt="红色文化亮点：赣州非遗民俗展演" class="carousel-img"
+                            width="1200" height="400" decoding="async" fetchpriority="high">
                         <div class="carousel-caption">
                             <h3>江西赣州</h3>
                             <p>非遗民俗展演为假期添喜庆</p>
@@ -57,7 +56,8 @@
 
                     <!-- 轮播图2 -->
                     <div class="carousel-item">
-                        <img src="./img/zp2.jpg" alt="红色教育活动" class="carousel-img">
+                        <img src="./img/zp2.jpg" alt="红色教育活动：文化旅游创意产品大赛" class="carousel-img"
+                            width="1200" height="400" loading="lazy" decoding="async">
                         <div class="carousel-caption">
                             <h3>江西省</h3>
                             <p>文化旅游创意产品大赛</p>
@@ -66,7 +66,8 @@
 
                     <!-- 轮播图3 -->
                     <div class="carousel-item">
-                        <img src="./img/zp3.jpg" alt="红色旅游推荐" class="carousel-img">
+                        <img src="./img/zp3.jpg" alt="红色旅游推荐：文化强省建设推进大会" class="carousel-img"
+                            width="1200" height="400" loading="lazy" decoding="async">
                         <div class="carousel-caption">
                             <h3>文化的力量</h3>
                             <p>江西省文化强省建设推进大会</p>
@@ -74,15 +75,27 @@
                     </div>
                 </div>
 
+                <!-- 叠加在轮播之上的主题横幅 -->
+                <div class="hello">
+                    <div class="hello-content">
+                        <h1>传承红色基因，弘扬革命精神</h1>
+                        <a href="#history" class="cta-button">开始探索红色文化</a>
+                    </div>
+                </div>
+
                 <!-- 轮播图控制按钮 -->
-                <button class="carousel-btn prev">&lt</button>
-                <button class="carousel-btn next">&gt</button>
+                <button type="button" class="carousel-btn prev" aria-label="上一张">
+                    <span aria-hidden="true">‹</span>
+                </button>
+                <button type="button" class="carousel-btn next" aria-label="下一张">
+                    <span aria-hidden="true">›</span>
+                </button>
 
                 <!-- 轮播图指示器 -->
                 <div class="carousel-indicators">
-                    <div class="indicator huoyue" data-index="0"></div>
-                    <div class="indicator" data-index="1"></div>
-                    <div class="indicator" data-index="2"></div>
+                    <button type="button" class="indicator huoyue" data-index="0" aria-label="第 1 张" aria-current="true"></button>
+                    <button type="button" class="indicator" data-index="1" aria-label="第 2 张"></button>
+                    <button type="button" class="indicator" data-index="2" aria-label="第 3 张"></button>
                 </div>
             </div>
         </div>
@@ -95,15 +108,15 @@
                 <div class="shell">
                     <div class="shell_body">
                         <div class="button">
-                            <div class="prev" role="button" tabindex="0" aria-label="上一个">‹</div>
-                            <div class="next" role="button" tabindex="0" aria-label="下一个">›</div>
+                            <button type="button" class="prev" aria-label="上一个历史事件">‹</button>
+                            <button type="button" class="next" aria-label="下一个历史事件">›</button>
                         </div>
                         <div class="shell_slider">
                             <div class="item">
                                 <div class="frame">
                                     <div class="box front">
-                                        <h1>1922</h1>
-                                        <span>安源煤矿工人大罢工</span>
+                                        <span class="box-year">1922</span>
+                                        <span class="box-label">安源煤矿工人大罢工</span>
                                     </div>
                                     <div class="box left"></div>
                                     <div class="box right"></div>
@@ -112,8 +125,8 @@
                             <div class="item">
                                 <div class="frame">
                                     <div class="box front">
-                                        <h1>1927-1930</h1>
-                                        <span>武装斗争开端</span>
+                                        <span class="box-year">1927-1930</span>
+                                        <span class="box-label">武装斗争开端</span>
                                     </div>
                                     <div class="box left"></div>
                                     <div class="box right"></div>
@@ -122,8 +135,8 @@
                             <div class="item">
                                 <div class="frame">
                                     <div class="box front">
-                                        <h1>1931-1934</h1>
-                                        <span>苏区建设高峰</span>
+                                        <span class="box-year">1931-1934</span>
+                                        <span class="box-label">苏区建设高峰</span>
                                     </div>
                                     <div class="box left"></div>
                                     <div class="box right"></div>
@@ -132,8 +145,8 @@
                             <div class="item">
                                 <div class="frame">
                                     <div class="box front">
-                                        <h1>1934-1936</h1>
-                                        <span>长征与精神淬炼</span>
+                                        <span class="box-year">1934-1936</span>
+                                        <span class="box-label">长征与精神淬炼</span>
                                     </div>
                                     <div class="box left"></div>
                                     <div class="box right"></div>
@@ -142,7 +155,12 @@
                         </div>
                     </div>
                 </div>
+            
+            <div class="module-intro">
+                <p>江西是中国革命的重要策源地。下面四张卡片按时间顺序串起一段完整的历史：从 1922 年安源路矿工人大罢工，到 1934 年中央红军踏上长征，前后十余年，革命的火种在这片土地上点燃、蔓延。</p>
+                <p>点击左右箭头或底部圆点可以切换卡片，鼠标移入会暂停自动播放；切换时整屏的历史画面会随卡片一起变换，让时间顺序看得见。</p>
             </div>
+        </div>
         </div>
     </section>
 
@@ -156,27 +174,27 @@
                     <div class="heroes-drawer-nav">
                         <div class="heroes-drawer-buttons">
                             <div class="heroes-drawer-item active">
-                                <button class="heroes-nav-btn active" onclick="heroesSlideTo(1)">
+                                <button type="button" class="heroes-nav-btn active" data-slide="1" aria-pressed="true">
                                     周复
-                                    <span class="heroes-nav-number">1</span>
+                                    <span class="heroes-nav-number" aria-hidden="true">1</span>
                                 </button>
                             </div>
                             <div class="heroes-drawer-item">
-                                <button class="heroes-nav-btn" onclick="heroesSlideTo(2)">
+                                <button type="button" class="heroes-nav-btn" data-slide="2" aria-pressed="false">
                                     朱赤
-                                    <span class="heroes-nav-number">2</span>
+                                    <span class="heroes-nav-number" aria-hidden="true">2</span>
                                 </button>
                             </div>
                             <div class="heroes-drawer-item">
-                                <button class="heroes-nav-btn" onclick="heroesSlideTo(3)">
+                                <button type="button" class="heroes-nav-btn" data-slide="3" aria-pressed="false">
                                     符竹庭
-                                    <span class="heroes-nav-number">3</span>
+                                    <span class="heroes-nav-number" aria-hidden="true">3</span>
                                 </button>
                             </div>
                             <div class="heroes-drawer-item">
-                                <button class="heroes-nav-btn" onclick="heroesSlideTo(4)">
+                                <button type="button" class="heroes-nav-btn" data-slide="4" aria-pressed="false">
                                     赖传湘
-                                    <span class="heroes-nav-number">4</span>
+                                    <span class="heroes-nav-number" aria-hidden="true">4</span>
                                 </button>
                             </div>
                         </div>
@@ -195,7 +213,7 @@
                                     周复(1901—1943)，江西临川人。黄埔军校第三期毕业，后赴日本明治大学学习。抗日战争全面爆发后，任第一战区政治部中将主任。1939年，任鲁苏战区政治部中将主任。1940年，主持创办《阵中日报》，兼社长。1943年2月，率部驻守鲁东安丘西南，20日在张家沟西南城顶山与日军展开激战，伤亡惨重，陷入重围，21日晨亲率敢死队奋勇冲杀，壮烈牺牲。
                                 </div>
                                 <div class="heroes-card-image">
-                                    <img src="./img/周复.png" alt="周复">
+                                    <img src="./img/周复.png" alt="周复肖像" loading="lazy" decoding="async">
                                 </div>
                             </div>
 
@@ -206,7 +224,7 @@
                                     朱赤(1900—1937)，江西修水人。毕业于黄埔军校第三期步兵科。参加过北伐战争。1932年1月，参加淞沪抗战。后任团长。1937年8月，参加淞沪会战时，因战功晋升为陆军第八十八师第二六二旅少将旅长;12月，率部参加南京保卫战。12月11日，所部与日军主力激战，亲率敢死队与敌肉搏，保住了阵地;12日晨，日军猛攻雨花台阵地，又率部拼死抵抗，后与大部官兵在阵地壮烈殉国。
                                 </div>
                                 <div class="heroes-card-image">
-                                    <img src="./img/朱赤.png" alt="朱赤">
+                                    <img src="./img/朱赤.png" alt="朱赤肖像" loading="lazy" decoding="async">
                                 </div>
                             </div>
 
@@ -217,7 +235,7 @@
                                     符竹庭(1912-1943.11.26)，原名符宗仔，江西省广昌县人。1912年出生于江西省广昌县头陂镇边界村。家境贫寒，父母去世，靠祖母帮人做针线活的微薄收入维持生计。1927年秋，参加了游击队，并加入共产主义青年团。1928年参加了工农红军，曾任红一军团第二师政治部主任、八路军一一五师教导二旅政委，滨海区政委，1943年11月26日，在滨海军区机关驻地——赣榆县西北的黑林乡马旦头村遭遇日军，不幸身负重伤，经抢救无效牺牲，年仅31岁，安葬于江苏省赣榆县抗日山烈士陵园。
                                 </div>
                                 <div class="heroes-card-image">
-                                    <img src="./img/符竹亭.png" alt="符竹庭">
+                                    <img src="./img/符竹亭.png" alt="符竹庭肖像" loading="lazy" decoding="async">
                                 </div>
                             </div>
 
@@ -228,13 +246,18 @@
                                     赖传湘，号镇之，1903年农历正月二十日出生于江西南康县东山乡马草村。兄弟4人，镇之排行第三，大哥传鸿、二哥传宾、四弟传江。传湘父母务农，家境颇贫，但仍望子成龙，省吃俭用让三个儿子读书。三子中只有传湘勤奋好学，成绩名列前茅。因而，父母就仅让传湘一人继续学业。后任国民革命军第190师中将副师长。1941年9月24日，在第二次长沙会战湖南梁家段同日军激战时，壮烈殉国。
                                 </div>
                                 <div class="heroes-card-image">
-                                    <img src="./img/赖传湘.png" alt="赖传湘">
+                                    <img src="./img/赖传湘.png" alt="赖传湘肖像" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            
+            <div class="module-intro">
+                <p>在江西的革命历程中，有一批人把生命留在了最好的年纪。下面四位都是江西籍抗日英烈：周复、朱赤、符竹庭、赖传湘，牺牲时年长的不过四十出头，年轻的刚满三十岁。</p>
+                <p>左侧目录可以直接点选，右侧会像抽屉一样把对应的人物资料推到眼前；也可以按 Tab 选中后回车切换，或等待自动轮播。</p>
             </div>
+        </div>
         </div>
     </section>
 
@@ -248,7 +271,7 @@
                     <div class="shoufengqin-item">
                         <div class="shoufengqin-number">1</div>
                         <div class="shoufengqin-image-container">
-                            <img src="./img/井冈山.jpg" alt="井冈山革命根据地">
+                            <img src="./img/井冈山.jpg" alt="井冈山革命根据地" loading="lazy" decoding="async">
                         </div>
                         <div class="shoufengqin-content">
                             <div class="shoufengqin-title-container">
@@ -283,7 +306,7 @@
                     <div class="shoufengqin-item">
                         <div class="shoufengqin-number">2</div>
                         <div class="shoufengqin-image-container">
-                            <img src="./img/延安.jpg" alt="延安革命纪念馆">
+                            <img src="./img/延安.jpg" alt="延安革命纪念馆" loading="lazy" decoding="async">
                         </div>
                         <div class="shoufengqin-content">
                             <div class="shoufengqin-title-container">
@@ -318,7 +341,7 @@
                     <div class="shoufengqin-item">
                         <div class="shoufengqin-number">3</div>
                         <div class="shoufengqin-image-container">
-                            <img src="./img/西柏坡.jpg" alt="西柏坡纪念馆">
+                            <img src="./img/西柏坡.jpg" alt="西柏坡纪念馆" loading="lazy" decoding="async">
                         </div>
                         <div class="shoufengqin-content">
                             <div class="shoufengqin-title-container">
@@ -353,7 +376,7 @@
                     <div class="shoufengqin-item">
                         <div class="shoufengqin-number">4</div>
                         <div class="shoufengqin-image-container">
-                            <img src="./img/南昌八一起义.jpg" alt="南昌八一起义纪念馆">
+                            <img src="./img/南昌八一起义.jpg" alt="南昌八一起义纪念馆" loading="lazy" decoding="async">
                         </div>
                         <div class="shoufengqin-content">
                             <div class="shoufengqin-title-container">
@@ -388,7 +411,7 @@
                     <div class="shoufengqin-item">
                         <div class="shoufengqin-number">5</div>
                         <div class="shoufengqin-image-container">
-                            <img src="./img/遵义.jpg" alt="遵义会议纪念馆">
+                            <img src="./img/遵义.jpg" alt="遵义会议纪念馆" loading="lazy" decoding="async">
                         </div>
                         <div class="shoufengqin-content">
                             <div class="shoufengqin-title-container">
@@ -422,7 +445,7 @@
                 </div>
 
                 <!-- 教育基地介绍文字 -->
-                <div style="font-size: 18px; line-height: 1.8; color: #555; text-align: center; padding-top: 20px;">
+                <div class="education-intro">
                     <p>红色教育基地是传承红色基因、弘扬革命精神的重要场所。通过参观学习，我们可以深入了解中国共产党领导中国人民进行革命斗争的光辉历程，感受革命先辈的崇高精神，激励我们不忘初心、牢记使命。</p>
                     <p>以上展示的五个红色教育基地分别代表了不同历史时期的重要革命事件和地点，是开展爱国主义教育和革命传统教育的生动教材。</p>
                 </div>
@@ -440,23 +463,29 @@
                     <div class="consult-search-area">
                         <!-- 分类筛选 -->
                         <div class="consult-categories">
-                            <button class="consult-category-btn active" data-category="all">
-                                📚 全部咨询
+                            <button type="button" class="consult-category-btn active" data-category="all"
+                                aria-pressed="true">
+                                <span aria-hidden="true">📚</span>全部咨询
                             </button>
-                            <button class="consult-category-btn" data-category="history">
-                                🏛️ 历史事件咨询
+                            <button type="button" class="consult-category-btn" data-category="history"
+                                aria-pressed="false">
+                                <span aria-hidden="true">🏛️</span>历史事件咨询
                             </button>
-                            <button class="consult-category-btn" data-category="education">
-                                🎓 教育基地咨询
+                            <button type="button" class="consult-category-btn" data-category="education"
+                                aria-pressed="false">
+                                <span aria-hidden="true">🎓</span>教育基地咨询
                             </button>
-                            <button class="consult-category-btn" data-category="tour">
-                                🚌 红色旅游咨询
+                            <button type="button" class="consult-category-btn" data-category="tour"
+                                aria-pressed="false">
+                                <span aria-hidden="true">🚌</span>红色旅游咨询
                             </button>
-                            <button class="consult-category-btn" data-category="learning">
-                                📖 学习资料咨询
+                            <button type="button" class="consult-category-btn" data-category="learning"
+                                aria-pressed="false">
+                                <span aria-hidden="true">📖</span>学习资料咨询
                             </button>
-                            <button class="consult-category-btn" data-category="other">
-                                💬 其他咨询
+                            <button type="button" class="consult-category-btn" data-category="other"
+                                aria-pressed="false">
+                                <span aria-hidden="true">💬</span>其他咨询
                             </button>
                         </div>
                     </div>
@@ -468,12 +497,12 @@
                             <div class="consult-card-inner">
                                 <div class="consult-card-front">
                                     <div class="consult-card-icon">🏛️</div>
-                                    <h4 class="consult-card-title">如何预约参观井冈山革命博物馆？</h4>
+                                    <h3 class="consult-card-title">如何预约参观井冈山革命博物馆？</h3>
                                     <span class="consult-card-category">教育基地咨询</span>
                                     <p class="consult-card-hint">点击查看<span>详细解答</span></p>
                                 </div>
                                 <div class="consult-card-back">
-                                    <h4 class="consult-answer-title">井冈山革命博物馆参观指南</h4>
+                                    <h3 class="consult-answer-title">井冈山革命博物馆参观指南</h3>
                                     <div class="consult-answer-content">
                                         <p><strong>预约方式：</strong></p>
                                         <ul class="consult-answer-list">
@@ -500,12 +529,12 @@
                             <div class="consult-card-inner">
                                 <div class="consult-card-front">
                                     <div class="consult-card-icon">🎖️</div>
-                                    <h4 class="consult-card-title">南昌起义的历史意义是什么？</h4>
+                                    <h3 class="consult-card-title">南昌起义的历史意义是什么？</h3>
                                     <span class="consult-card-category">历史事件咨询</span>
                                     <p class="consult-card-hint">点击查看<span>详细解答</span></p>
                                 </div>
                                 <div class="consult-card-back">
-                                    <h4 class="consult-answer-title">南昌起义的历史意义</h4>
+                                    <h3 class="consult-answer-title">南昌起义的历史意义</h3>
                                     <div class="consult-answer-content">
                                         <p><strong>南昌起义的历史意义：</strong></p>
                                         <ul class="consult-answer-list">
@@ -530,12 +559,12 @@
                             <div class="consult-card-inner">
                                 <div class="consult-card-front">
                                     <div class="consult-card-icon">🚌</div>
-                                    <h4 class="consult-card-title">江西有哪些经典红色旅游线路？</h4>
+                                    <h3 class="consult-card-title">江西有哪些经典红色旅游线路？</h3>
                                     <span class="consult-card-category">红色旅游咨询</span>
                                     <p class="consult-card-hint">点击查看<span>详细解答</span></p>
                                 </div>
                                 <div class="consult-card-back">
-                                    <h4 class="consult-answer-title">江西经典红色旅游线路推荐</h4>
+                                    <h3 class="consult-answer-title">江西经典红色旅游线路推荐</h3>
                                     <div class="consult-answer-content">
                                         <p><strong>经典线路一：井冈山革命圣地游</strong></p>
                                         <ul class="consult-answer-list">
@@ -559,12 +588,12 @@
                             <div class="consult-card-inner">
                                 <div class="consult-card-front">
                                     <div class="consult-card-icon">📖</div>
-                                    <h4 class="consult-card-title">有哪些适合青少年学习的红色文化资料？</h4>
+                                    <h3 class="consult-card-title">有哪些适合青少年学习的红色文化资料？</h3>
                                     <span class="consult-card-category">学习资料咨询</span>
                                     <p class="consult-card-hint">点击查看<span>详细解答</span></p>
                                 </div>
                                 <div class="consult-card-back">
-                                    <h4 class="consult-answer-title">青少年红色文化学习资料推荐</h4>
+                                    <h3 class="consult-answer-title">青少年红色文化学习资料推荐</h3>
                                     <div class="consult-answer-content">
                                         <p><strong>适合青少年的红色文化资料：</strong></p>
                                         <ul class="consult-answer-list">
@@ -589,12 +618,12 @@
                             <div class="consult-card-inner">
                                 <div class="consult-card-front">
                                     <div class="consult-card-icon">🤝</div>
-                                    <h4 class="consult-card-title">如何组织红色文化志愿服务活动？</h4>
+                                    <h3 class="consult-card-title">如何组织红色文化志愿服务活动？</h3>
                                     <span class="consult-card-category">其他咨询</span>
                                     <p class="consult-card-hint">点击查看<span>详细解答</span></p>
                                 </div>
                                 <div class="consult-card-back">
-                                    <h4 class="consult-answer-title">红色文化志愿服务活动组织指南</h4>
+                                    <h3 class="consult-answer-title">红色文化志愿服务活动组织指南</h3>
                                     <div class="consult-answer-content">
                                         <p><strong>组织步骤：</strong></p>
                                         <ul class="consult-answer-list">
@@ -621,12 +650,12 @@
                             <div class="consult-card-inner">
                                 <div class="consult-card-front">
                                     <div class="consult-card-icon">🎒</div>
-                                    <h4 class="consult-card-title">学校组织红色研学活动需要注意什么？</h4>
+                                    <h3 class="consult-card-title">学校组织红色研学活动需要注意什么？</h3>
                                     <span class="consult-card-category">教育基地咨询</span>
                                     <p class="consult-card-hint">点击查看<span>详细解答</span></p>
                                 </div>
                                 <div class="consult-card-back">
-                                    <h4 class="consult-answer-title">学校红色研学活动组织要点</h4>
+                                    <h3 class="consult-answer-title">学校红色研学活动组织要点</h3>
                                     <div class="consult-answer-content">
                                         <p><strong>前期准备：</strong></p>
                                         <ul class="consult-answer-list">
@@ -662,18 +691,23 @@
                 <div class="study-container">
                     <div class="study-pie-container">
                         <!-- 扇形图SVG区域 -->
-                        <svg class="study-pie-chart" width="600" height="600" viewBox="0 0 600 600">
+                        <!-- viewBox 在右侧留出 300 宽的图例带，避免图例压到扇形上 -->
+                        <svg class="study-pie-chart" width="680" height="600" viewBox="0 0 680 600" role="group"
+                            aria-label="在线学习模块占比扇形图，点击扇形查看对应学习内容" focusable="false">
                             <!-- 扇形图路径（通过JS动态生成） -->
                             <g class="study-pie-slices"></g>
 
                             <!-- 中心圆形区域 -->
                             <circle class="study-center-circle" cx="300" cy="300" r="120" fill="#8B0000"></circle>
-                            <text class="study-center-text" x="300" y="300" text-anchor="middle" dy="5" fill="white">
-                                点击扇形<br />开始学习
+                            <!-- 注意：SVG <text> 内不能用 <br>，否则解析器会提前弹出 <svg>，
+                                 后面的图例会被当成 HTML 元素而不再渲染；换行用 <tspan> -->
+                            <text class="study-center-text" x="300" y="300" text-anchor="middle" fill="white">
+                                <tspan x="300" dy="-6">点击扇形</tspan>
+                                <tspan x="300" dy="26">开始学习</tspan>
                             </text>
 
                             <!-- 图例 -->
-                            <g class="study-legend" transform="translate(500, 100)"></g>
+                            <g class="study-legend" transform="translate(566, 110)"></g>
                         </svg>
                     </div>
 
@@ -681,7 +715,7 @@
                     <div class="study-content-panel">
                         <div class="study-content-header">
                             <h3 class="study-content-title">红色文化学习</h3>
-                            <button class="study-close-btn">×</button>
+                            <button type="button" class="study-close-btn" aria-label="关闭学习内容面板">×</button>
                         </div>
                         <div class="study-content-body">
                             <div class="study-default-content">
@@ -704,33 +738,39 @@
             </div>
         </div>
     </section>
-    <div class="footer-shang">
+    <footer class="footer-shang" aria-label="站内互动区">
         <!--留言板功能-->
         <div class="message_board">
             <div class="footer-item-header">
-                <span class="footer-icon">💬</span>
+                <span class="footer-icon" aria-hidden="true">💬</span>
                 <h3>留言板</h3>
             </div>
             <div class="footer-item-content">
                 <p>留下您的红色文化学习心得</p>
             </div>
             <div class="footer-item-footer">
-                <button class="footer-btn" disabled>暂未开放</button>
+                <button type="button" class="footer-btn" disabled>暂未开放</button>
             </div>
         </div>
 
         <!--意见箱功能-->
         <div class="suggestion_box">
             <div class="footer-item-header">
-                <span class="footer-icon">📮</span>
+                <span class="footer-icon" aria-hidden="true">📮</span>
                 <h3>意见箱</h3>
             </div>
             <div class="footer-item-content">
                 <p>提出宝贵建议，帮助我们改进</p>
             </div>
             <div class="footer-item-footer">
-                <button class="footer-btn" disabled>暂未开放</button>
+                <button type="button" class="footer-btn" disabled>暂未开放</button>
             </div>
         </div>
-    </div>
+    </footer>
+
+    <noscript>
+        <p class="no-script-tip">当前浏览器已禁用 JavaScript，轮播、人物切换、卡片翻转与在线学习等交互功能将不可用。</p>
+    </noscript>
 </body>
+
+</html>

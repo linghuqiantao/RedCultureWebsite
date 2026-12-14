@@ -1,33 +1,126 @@
-/* 重置样式 */
+/* ============================================================
+   基础层：设计变量 / 重置 / 可访问性偏好
+   ============================================================ */
+
+:root {
+    --brand: #8B0000;
+    --brand-light: #B22222;
+    --accent: #FFD700;
+    --text: #333;
+    --text-muted: #555;
+    --bg: #f9f9f9;
+    /* 固定导航高度，由 JS 同步真实值，用于锚点定位留白 */
+    --header-h: 80px;
+    --font-base: 'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+/* 重置：盒模型统一，间距归零 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
 }
 
-/* 基础样式 */
-body {
-    background-color: #f9f9f9;
-    color: #333;
-    line-height: 1.6;
+/* 字体只声明在根元素上，由子元素继承（避免通配选择器逐节点设置字体） */
+html {
+    font-family: var(--font-base);
     scroll-behavior: smooth;
-    /* 启用平滑滚动 */
+    /* 锚点跳转时为固定导航预留高度，标题不再被遮挡 */
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* 表单类元素默认不继承字体，这里显式继承 */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* 键盘焦点可见 */
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* 跳转链接：仅键盘聚焦时出现 */
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 16px;
+    z-index: 2000;
+    padding: 10px 18px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 0 0 8px 8px;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* 无 JS 时的提示 */
+.no-script-tip {
+    padding: 16px 20px;
+    background: #fff3cd;
+    color: #664d03;
+    text-align: center;
+}
+
+/* 尊重系统「减少动态效果」设置：关闭过渡与动画 */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* 页面模块通用样式 */
-/*设置内边距*/
+/* 每个板块 = 一屏（扣掉固定导航高度），配合整页翻页脚本 */
 .neibian {
-    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--header-h));
+    padding: clamp(10px, 2vh, 36px) 0;
+}
+
+/* 首页含全幅首屏横幅，铺满一屏且内容靠上排布 */
+#home {
+    min-height: 100vh;
+    justify-content: flex-start;
+    padding: 0;
 }
 
 .content-module {
     background-color: #fff;
-    border-top: 3px solid #8B0000;
-    margin: 30px 0;
 }
 
 .module-container {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
@@ -36,7 +129,7 @@ body {
 .module-title {
     font-size: 36px;
     color: #8B0000;
-    margin-bottom: 30px;
+    margin-bottom: clamp(16px, 3vh, 30px);
     text-align: center;
     position: relative;
     padding-bottom: 15px;
@@ -72,7 +165,9 @@ header {
     z-index: 1000;
 }
 
-.logo>h1 {
+/* 品牌字：原为 h1，因页面已有正文 h1，降级为 span；尺寸保持与原 h1 一致 */
+.logo-brand {
+    font-size: 2em;
     font-style: italic;
 }
 
@@ -88,13 +183,13 @@ header {
 .logo {
     display: flex;
     align-items: center;
+    gap: 6px;
     font-size: 24px;
     font-weight: bold;
 }
 
-.logo i {
-    margin-right: 10px;
-    font-size: 28px;
+.logo-text {
+    letter-spacing: 1px;
 }
 
 nav ul {
@@ -145,7 +240,7 @@ nav a:hover::after {
     background-size: cover;
     background-position: center;
     color: white;
-    padding: 120px 20px 80px;
+    padding: calc(var(--header-h) + 28px) 20px clamp(28px, 5vh, 70px);
     text-align: center;
 }
 
@@ -188,15 +283,15 @@ nav a:hover::after {
 /* 轮播图区域 */
 .carousel-section {
     max-width: 1200px;
-    margin: 60px auto;
+    margin: clamp(14px, 2.6vh, 40px) auto 0;
     padding: 0 20px;
 }
 
 .section-title {
     text-align: center;
-    font-size: 32px;
+    font-size: clamp(24px, 2.4vw, 32px);
     color: #8B0000;
-    margin-bottom: 40px;
+    margin-bottom: clamp(14px, 2.6vh, 36px);
     position: relative;
 }
 
@@ -230,7 +325,7 @@ nav a:hover::after {
 
 .carousel-img {
     width: 100%;
-    height: 400px;
+    height: clamp(220px, 32vh, 400px);
     object-fit: cover;
 }
 
@@ -284,12 +379,15 @@ nav a:hover::after {
 .carousel-indicators {
     display: flex;
     justify-content: center;
-    margin-top: 20px;
+    margin-top: clamp(8px, 1.6vh, 20px);
 }
 
 .indicator {
     width: 12px;
     height: 12px;
+    padding: 0;
+    border: 0;
+    appearance: none;
     background-color: #ccc;
     border-radius: 50%;
     margin: 0 8px;
@@ -301,51 +399,18 @@ nav a:hover::after {
     background-color: #8B0000;
 }
 
-.heroes-jieshao {
-    display: flex;
-    justify-content: space-around;
-}
-
-/* 页脚 */
-footer {
-    background-color: #8B0000;
-    color: white;
-    padding: 50px 0 20px;
-    margin-top: 60px;
-}
-
+/* 页脚互动区（留言板 / 意见箱）：作为整页翻页的最后一屏 */
 .footer-shang {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    /* 用 min-height 代替固定高度，内容变多时不再溢出被裁切 */
+    min-height: calc(100vh - var(--header-h));
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
-    height: 100px;
-    width: 75%;
-    text-align: center;
-}
-
-.message_board {
-    height: 100%;
-    width: 50%;
-    background-color: #fff;
-    color: black;
-    border-radius: 20px;
-}
-
-.suggestion_box {
-    height: 100%;
-    width: 50%;
-    background-color: #fff;
-    color: black;
-    border-radius: 20px;
-}
-
-/* 内容占位符样式 */
-.placeholder-content {
-    background-color: #f0f0f0;
-    border-radius: 4px;
-    padding: 15px;
-    margin: 15px 0;
-    color: #666;
-    font-style: italic;
+    padding: 40px 20px;
     text-align: center;
 }
 
@@ -354,27 +419,15 @@ footer {
     position: relative;
     display: flex;
     justify-content: center;
-    width: 100%;
-    height: 600px;
+    /* 铺满整个视口宽度：卡片流一直延伸到页面两端 */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: clamp(340px, 56vh, 680px);
     /* 设置固定高度 */
     box-sizing: border-box;
     overflow: hidden;
     /* 隐藏超出部分 */
     margin-top: 20px;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-
-.shell::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(rgba(139, 0, 0, 0.3), rgba(139, 0, 0, 0.6));
-    z-index: 1;
 }
 
 .shell .button {
@@ -412,17 +465,18 @@ footer {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-.shell.prev:hover,
-.shell.next:hover {
-    background-color: white;
+.shell .prev:hover,
+.shell .next:hover {
+    background-color: #fff;
     transform: scale(1.1);
 }
 
-.shell.prev i,
-.shell.next i {
-    font-size: 24px;
-    color: #8B0000;
-    text-shadow: none;
+@media (prefers-reduced-motion: reduce) {
+
+    .shell .prev:hover,
+    .shell .next:hover {
+        transform: none;
+    }
 }
 
 .shell_body {
@@ -474,18 +528,23 @@ footer {
     transform-style: preserve-3d;
 }
 
-.box h1,
-.box span {
+.box .box-year,
+.box .box-label {
     color: #fff;
     transform: translateZ(20px);
 }
 
-.box h1 {
+.box .box-year {
     text-shadow: 0 0 30px #1f05b4;
-    font-size: 100px;
+    /* 字号跟卡片宽度联动（--card-w 由 end.js 写入），窄屏不会顶出卡片边框；
+       上限 74px 让最长的「1931-1934」在卡片内排成一行，超出则自动在连字符处折行 */
+    font-size: min(74px, calc(var(--card-w, 240px) * 0.34));
+    line-height: 1.05;
+    width: 100%;
+    text-align: center;
 }
 
-.box span {
+.box .box-label {
     position: absolute;
     bottom: 20px;
     padding: 0 25px;
@@ -516,6 +575,34 @@ footer {
     right: 0;
     border-right-width: 5px;
     transform: translate3d(-1px, 0, -60px) rotateY(-90deg);
+}
+
+/* 历史事件时间轴指示器（由 JS 生成，样式统一放在此处维护） */
+.history-indicators {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 80px;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+}
+
+.history-indicator {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    margin: 0 8px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.history-indicator.is-active {
+    background-color: var(--brand);
+    transform: scale(1.15);
 }
 
 /* 响应式设计 */
@@ -564,7 +651,7 @@ footer {
     }
 
     .shell {
-        height: 500px;
+        height: clamp(300px, 44vh, 500px);
     }
 
     .shell .prev,
@@ -579,7 +666,7 @@ footer {
 /*抽屉式设计*/
 /* 英雄抽屉主容器 */
 .heroes-drawer-container {
-    height: 650px;
+    height: clamp(340px, 54vh, 650px);
     width: 100%;
     display: flex;
     margin: 40px 0;
@@ -657,13 +744,17 @@ footer {
     padding-left: 20px;
     position: relative;
     cursor: pointer;
-    outline: none;
 }
 
 .heroes-nav-btn:hover {
     background-color: rgba(255, 255, 255, 0.2);
     color: white;
     border-color: rgba(255, 255, 255, 0.5);
+}
+
+.heroes-nav-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .heroes-nav-btn.active {
@@ -738,45 +829,36 @@ footer {
     flex-direction: column;
     height: 100%;
     width: 100%;
-    padding: 40px 0;
+    padding: clamp(14px, 2.6vh, 36px) 0;
     transition: transform 0.5s ease-in-out;
-}
-
-/* 卡片子标题 */
-.heroes-card-subtitle {
-    font-size: 20px;
-    font-weight: 600;
-    padding-bottom: 15px;
-    color: #666;
-    letter-spacing: 2px;
-    text-transform: uppercase;
 }
 
 /* 卡片主标题 */
 .heroes-card-title {
-    font-size: 42px;
+    font-size: clamp(24px, 3.6vh, 42px);
     font-weight: 700;
-    padding-bottom: 20px;
+    padding-bottom: clamp(8px, 1.4vh, 20px);
     color: #8B0000;
     line-height: 1.2;
     border-bottom: 2px solid rgba(139, 0, 0, 0.2);
-    margin-bottom: 25px;
+    margin-bottom: clamp(10px, 1.8vh, 25px);
 }
 
 /* 卡片内容 */
 .heroes-card-description {
-    font-size: 18px;
-    line-height: 1.8;
+    font-size: clamp(13px, 1.6vh, 18px);
+    line-height: 1.7;
     font-weight: 400;
     color: #555;
-    margin-bottom: 40px;
+    margin-bottom: clamp(10px, 1.8vh, 32px);
     text-align: justify;
 }
 
-/* 卡片图片 */
+/* 卡片图片：随卡片剩余高度伸缩，避免短文/长文时被裁切 */
 .heroes-card-image {
     width: 100%;
-    height: 280px;
+    flex: 1 1 auto;
+    min-height: 90px;
     overflow: hidden;
     border-radius: 8px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
@@ -857,7 +939,7 @@ footer {
     }
 
     .heroes-card-image {
-        height: 200px;
+        min-height: 120px;
     }
 }
 
@@ -878,10 +960,6 @@ footer {
     .heroes-card-title {
         font-size: 28px;
     }
-
-    .heroes-card-subtitle {
-        font-size: 16px;
-    }
 }
 
 /*手风琴效果*/
@@ -889,7 +967,7 @@ footer {
 /* 手风琴容器 */
 .shoufengqin-container {
     width: 100%;
-    height: 700px;
+    height: clamp(320px, 50vh, 700px);
     /* 增加高度以容纳更多内容 */
     display: flex;
     margin: 40px 0;
@@ -919,12 +997,18 @@ footer {
 }
 
 /* 悬停效果 */
-.shoufengqin-item:hover {
+.shoufengqin-item:is(:hover, .is-open) {
     flex-basis: 50%;
     /* 增加展开宽度以显示更多信息 */
     box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.3);
     border-color: #8B0000;
     margin: 0 12px;
+}
+
+/* 键盘聚焦时的可见焦点（手风琴项由 JS 补 tabindex） */
+.shoufengqin-item:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* 手风琴图片容器 */
@@ -944,7 +1028,7 @@ footer {
     filter: brightness(0.9);
 }
 
-.shoufengqin-item:hover .shoufengqin-image-container>img {
+.shoufengqin-item:is(:hover, .is-open) .shoufengqin-image-container>img {
     transform: scale(1.05);
     filter: brightness(1);
 }
@@ -986,12 +1070,12 @@ footer {
     width: 100%;
 }
 
-.shoufengqin-item:hover .shoufengqin-title-container {
+.shoufengqin-item:is(:hover, .is-open) .shoufengqin-title-container {
     background: linear-gradient(to bottom, #8B0000, #B22222);
     border-top-color: #8B0000;
 }
 
-.shoufengqin-item:hover .shoufengqin-title {
+.shoufengqin-item:is(:hover, .is-open) .shoufengqin-title {
     color: #FFD700;
     font-size: 24px;
     font-weight: 700;
@@ -1013,7 +1097,7 @@ footer {
     border-top: 1px solid #eee;
 }
 
-.shoufengqin-item:hover .shoufengqin-details {
+.shoufengqin-item:is(:hover, .is-open) .shoufengqin-details {
     opacity: 1;
     transform: translateY(0);
 }
@@ -1068,7 +1152,7 @@ footer {
     transition: all 0.3s ease;
 }
 
-.shoufengqin-item:hover .shoufengqin-number {
+.shoufengqin-item:is(:hover, .is-open) .shoufengqin-number {
     opacity: 1;
     background: #FFD700;
     color: #8B0000;
@@ -1079,14 +1163,14 @@ footer {
 /* 手风琴响应式设计 */
 @media (max-width: 1200px) {
     .shoufengqin-container {
-        height: 650px;
+        height: clamp(320px, 52vh, 650px);
     }
 
     .shoufengqin-title {
         font-size: 20px;
     }
 
-    .shoufengqin-item:hover .shoufengqin-title {
+    .shoufengqin-item:is(:hover, .is-open) .shoufengqin-title {
         font-size: 22px;
     }
 
@@ -1101,7 +1185,7 @@ footer {
 
 @media (max-width: 992px) {
     .shoufengqin-container {
-        height: 600px;
+        height: clamp(300px, 50vh, 600px);
     }
 
     .shoufengqin-item {
@@ -1109,7 +1193,7 @@ footer {
         min-width: 60px;
     }
 
-    .shoufengqin-item:hover {
+    .shoufengqin-item:is(:hover, .is-open) {
         flex-basis: 55%;
         margin: 0 8px;
     }
@@ -1118,7 +1202,7 @@ footer {
         font-size: 18px;
     }
 
-    .shoufengqin-item:hover .shoufengqin-title {
+    .shoufengqin-item:is(:hover, .is-open) .shoufengqin-title {
         font-size: 20px;
     }
 
@@ -1138,7 +1222,7 @@ footer {
 
 @media (max-width: 768px) {
     .shoufengqin-container {
-        height: 550px;
+        height: clamp(280px, 46vh, 550px);
         flex-direction: column;
     }
 
@@ -1171,7 +1255,7 @@ footer {
         border-left: 1px solid #eee;
     }
 
-    .shoufengqin-item:hover {
+    .shoufengqin-item:is(:hover, .is-open) {
         flex-basis: 35%;
         margin: 8px 0;
     }
@@ -1184,7 +1268,7 @@ footer {
         line-height: 1.3;
     }
 
-    .shoufengqin-item:hover .shoufengqin-title {
+    .shoufengqin-item:is(:hover, .is-open) .shoufengqin-title {
         font-size: 18px;
     }
 
@@ -1204,14 +1288,14 @@ footer {
 
 @media (max-width: 576px) {
     .shoufengqin-container {
-        height: 500px;
+        height: clamp(260px, 44vh, 500px);
     }
 
     .shoufengqin-title {
         font-size: 14px;
     }
 
-    .shoufengqin-item:hover .shoufengqin-title {
+    .shoufengqin-item:is(:hover, .is-open) .shoufengqin-title {
         font-size: 16px;
     }
 
@@ -1232,8 +1316,8 @@ footer {
 /* 咨询模块主容器 */
 .consult-container {
     width: 100%;
-    margin: 40px 0 60px;
-    padding: 30px;
+    margin: 12px 0 20px;
+    padding: 20px;
     background: linear-gradient(135deg, #fff 0%, #fef5f5 100%);
     border-radius: 15px;
     box-shadow: 0 15px 35px rgba(139, 0, 0, 0.08);
@@ -1253,7 +1337,7 @@ footer {
     z-index: 1;
 }
 
-/* 搜索区域 */
+/* 分类筛选区域 */
 .consult-search-area {
     display: flex;
     flex-direction: column;
@@ -1262,33 +1346,21 @@ footer {
     margin-bottom: 30px;
 }
 
-.consult-search-title::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 3px;
-    background: linear-gradient(to right, #8B0000, #FFD700, #8B0000);
-    border-radius: 2px;
-}
-
 /* 分类筛选 */
 .consult-categories {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 30px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
 .consult-category-btn {
-    padding: 12px 28px;
+    padding: 9px 18px;
     background: rgba(139, 0, 0, 0.08);
     border: 2px solid transparent;
     border-radius: 50px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     color: #8B0000;
     cursor: pointer;
@@ -1313,16 +1385,24 @@ footer {
 /* 咨询卡片网格 */
 .consult-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 30px;
-    margin-top: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 6px;
 }
 
 /* 咨询卡片 */
 .consult-card {
-    height: 280px;
+    /* 两行卡片刚好吃掉「一屏减去标题/筛选/内边距」剩下的高度 */
+    height: clamp(168px, calc((100vh - var(--header-h) - 320px) / 2), 260px);
     perspective: 1000px;
     cursor: pointer;
+    border-radius: 15px;
+}
+
+/* 卡片支持键盘操作（JS 为其补 tabindex / role），聚焦时给可见焦点框 */
+.consult-card:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
 }
 
 .consult-card-inner {
@@ -1352,7 +1432,7 @@ footer {
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     border-radius: 15px;
-    padding: 30px;
+    padding: clamp(16px, 2.2vh, 26px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1369,41 +1449,45 @@ footer {
     color: white;
     transform: rotateY(180deg);
     text-align: left;
+    /* 内容可能超过卡片高度：必须从顶部开始排布，否则 flex 居中会把标题顶到裁切区外 */
+    justify-content: flex-start;
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
-/* 卡片正面内容 */
+/* 卡片正面内容（尺寸随卡片高度收紧，一屏六张卡也不裁切） */
 .consult-card-icon {
-    font-size: 48px;
-    margin-bottom: 20px;
+    font-size: clamp(26px, 2.2vw, 40px);
+    margin-bottom: clamp(6px, 1vh, 14px);
     color: #8B0000;
-    height: 60px;
+    height: clamp(28px, 3.6vh, 46px);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .consult-card-title {
-    font-size: 22px;
+    font-size: clamp(15px, 1.3vw, 20px);
     font-weight: 700;
     color: #8B0000;
-    margin-bottom: 15px;
-    line-height: 1.4;
+    margin-bottom: clamp(8px, 1.2vh, 14px);
+    line-height: 1.35;
 }
 
 .consult-card-category {
     display: inline-block;
     background: rgba(139, 0, 0, 0.1);
     color: #8B0000;
-    padding: 6px 15px;
+    padding: 4px 12px;
     border-radius: 20px;
-    font-size: 14px;
+    font-size: clamp(11px, 0.9vw, 13px);
     font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: clamp(8px, 1.2vh, 14px);
+    align-self: center;
 }
 
 .consult-card-hint {
-    font-size: 16px;
+    font-size: clamp(12px, 1vw, 14px);
     color: #666;
     font-style: italic;
     margin-top: auto;
@@ -1416,29 +1500,29 @@ footer {
 
 /* 卡片背面内容 */
 .consult-answer-title {
-    font-size: 24px;
+    font-size: clamp(16px, 1.5vw, 22px);
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: clamp(8px, 1.4vh, 16px);
     color: #FFD700;
     border-bottom: 2px solid rgba(255, 215, 0, 0.3);
-    padding-bottom: 10px;
+    padding-bottom: clamp(6px, 1vh, 10px);
 }
 
 .consult-answer-content {
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 20px;
+    font-size: clamp(12px, 1vw, 15px);
+    line-height: 1.6;
+    margin-bottom: clamp(8px, 1.4vh, 16px);
 }
 
 .consult-answer-list {
-    margin: 15px 0 15px 20px;
+    margin: 8px 0 8px 16px;
     list-style-type: none;
 }
 
 .consult-answer-list li {
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     position: relative;
-    padding-left: 25px;
+    padding-left: 20px;
 }
 
 .consult-answer-list li::before {
@@ -1450,10 +1534,10 @@ footer {
 }
 
 .consult-contact-info {
-    margin-top: 20px;
-    padding-top: 20px;
+    margin-top: 10px;
+    padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 14px;
+    font-size: clamp(11px, 0.9vw, 13px);
 }
 
 .consult-contact-item {
@@ -1469,49 +1553,25 @@ footer {
 }
 
 /* 红色文化咨询响应式设计 */
-@media (max-width: 1200px) {
-    .consult-cards-grid {
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    }
-}
-
 @media (max-width: 992px) {
     .consult-container {
-        padding: 25px 20px;
-    }
-
-    .consult-search-title {
-        font-size: 28px;
+        padding: 20px;
     }
 
     .consult-cards-grid {
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 25px;
-    }
-
-    .consult-card {
-        height: 260px;
+        gap: 18px;
     }
 }
 
 @media (max-width: 768px) {
-    .consult-search-title {
-        font-size: 26px;
-    }
-
-    .consult-search-input {
-        padding: 16px 20px;
-        padding-right: 55px;
-        font-size: 16px;
-    }
-
     .consult-categories {
         gap: 10px;
     }
 
     .consult-category-btn {
-        padding: 10px 20px;
-        font-size: 15px;
+        padding: 8px 16px;
+        font-size: 14px;
     }
 
     .consult-cards-grid {
@@ -1521,64 +1581,28 @@ footer {
         margin-right: auto;
     }
 
+    /* 单列时卡片需要更多空间放问题与解答 */
     .consult-card {
-        height: 250px;
-    }
-
-    .consult-stats {
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .consult-stat-item {
-        min-width: 130px;
-        padding: 15px 20px;
-    }
-
-    .consult-stat-number {
-        font-size: 30px;
+        height: clamp(190px, 28vh, 300px);
     }
 }
 
 @media (max-width: 576px) {
     .consult-container {
-        padding: 20px 15px;
-    }
-
-    .consult-search-title {
-        font-size: 24px;
-        margin-bottom: 20px;
-    }
-
-    .consult-search-input-container {
-        margin-bottom: 20px;
-    }
-
-    .consult-category-btn {
-        padding: 8px 16px;
-        font-size: 14px;
+        padding: 16px 12px;
     }
 
     .consult-card-front,
     .consult-card-back {
-        padding: 25px;
+        padding: 22px;
     }
 
     .consult-card-title {
-        font-size: 20px;
+        font-size: 19px;
     }
 
     .consult-answer-title {
-        font-size: 22px;
-    }
-
-    .consult-stat-item {
-        min-width: 110px;
-        padding: 12px 15px;
-    }
-
-    .consult-stat-number {
-        font-size: 28px;
+        font-size: 21px;
     }
 }
 
@@ -1626,20 +1650,24 @@ footer {
 .study-pie-chart {
     max-width: 100%;
     height: auto;
+    /* 限制高度，保证「在线学习」整块能放进一屏 */
+    max-height: clamp(260px, 46vh, 460px);
     filter: drop-shadow(0 10px 20px rgba(139, 0, 0, 0.1));
 }
 
-/* 扇形样式 */
+/* 扇形样式：SVG 图形的缩放必须显式指定变换原点，否则会以 0,0 为中心产生位移 */
 .study-pie-slice {
     cursor: pointer;
-    transition: all 0.3s ease;
     stroke: #fff;
     stroke-width: 2;
+    transform-box: view-box;
+    transform-origin: 300px 300px;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.study-pie-slice:hover {
+.study-pie-slice:hover,
+.study-pie-slice:focus-visible {
     filter: brightness(1.1);
-    transform-origin: center;
     transform: scale(1.02);
 }
 
@@ -1669,14 +1697,16 @@ footer {
     fill: #FFD700;
 }
 
-/* 图例样式 */
+/* 图例样式：位移由 JS 写入 transform 属性，悬停反馈用 translate 属性叠加，
+   避免 CSS transform 覆盖属性变换导致图例项跳位 */
 .study-legend-item {
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: translate 0.3s ease;
 }
 
-.study-legend-item:hover {
-    transform: translateX(5px);
+.study-legend-item:hover,
+.study-legend-item:focus-visible {
+    translate: 5px 0;
 }
 
 .study-legend-rect {
@@ -1702,7 +1732,7 @@ footer {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 500px;
+    height: clamp(320px, 50vh, 500px);
 }
 
 .study-content-header {
@@ -1856,7 +1886,7 @@ footer {
     color: #8B0000;
 }
 
-.study-item-title h5 {
+.study-item-title h4 {
     margin: 0;
     font-size: 18px;
     color: #333;
@@ -1926,6 +1956,69 @@ footer {
     transition: width 1s ease;
 }
 
+/* 学习提示浮层（原由 JS 内联注入样式，统一收敛到样式表） */
+.study-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 300px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(to right, #8B0000, #B22222);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: studySlideIn 0.3s ease;
+}
+
+.study-toast small {
+    opacity: 0.85;
+}
+
+.study-toast--done {
+    background: linear-gradient(to right, #28a745, #20c997);
+}
+
+.study-toast.is-leaving {
+    animation: studySlideOut 0.3s ease forwards;
+}
+
+@keyframes studySlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes studySlideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* 教育基地说明文字（替代原 HTML 中的内联样式） */
+.education-intro {
+    padding-top: clamp(6px, 1.6vh, 20px);
+    font-size: clamp(14px, 1.2vw, 18px);
+    line-height: 1.7;
+    color: var(--text-muted);
+    text-align: center;
+}
+
 /* 响应式设计 */
 @media (max-width: 992px) {
     .study-container {
@@ -1937,9 +2030,10 @@ footer {
         width: 100%;
     }
 
+    /* 用 width 控制尺寸、height 交给比例，避免窄屏下 SVG 被拉成椭圆 */
     .study-pie-chart {
-        max-width: 500px;
-        height: 500px;
+        width: min(500px, 100%);
+        height: auto;
     }
 }
 
@@ -1949,8 +2043,8 @@ footer {
     }
 
     .study-pie-chart {
-        max-width: 400px;
-        height: 400px;
+        width: min(400px, 100%);
+        height: auto;
     }
 
     .study-center-circle {
@@ -1964,8 +2058,8 @@ footer {
 
 @media (max-width: 576px) {
     .study-pie-chart {
-        max-width: 300px;
-        height: 300px;
+        width: min(300px, 100%);
+        height: auto;
     }
 
     .study-center-circle {
@@ -1988,21 +2082,21 @@ footer {
 /* 基本样式保持原有不变，仅添加内部细节样式 */
 .message_board,
 .suggestion_box {
-    /* 保持原有样式不变 */
-    height: 100%;
-    width: 50%;
+    /* 两栏等分（原 width:50% 在加了 gap 后会溢出，改用 flex 均分） */
+    flex: 1 1 0;
+    min-width: 0;
     background-color: #fff;
     color: black;
     border-radius: 20px;
 
-    /* 新增内部布局 */
+    /* 内部布局 */
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 20px;
     box-shadow: 0 4px 12px rgba(139, 0, 0, 0.1);
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     border: 2px solid rgba(139, 0, 0, 0.1);
 }
 
@@ -2091,13 +2185,294 @@ footer {
 @media (max-width: 480px) {
     .footer-shang {
         flex-direction: column;
-        height: auto;
+        width: 100%;
+        padding: 24px 16px;
     }
 
     .message_board,
     .suggestion_box {
+        flex: 0 0 auto;
         width: 100%;
-        height: 150px;
-        margin-bottom: 20px;
+        min-height: 150px;
     }
+}
+
+/* ============================================================
+   红色历史事件：背景整屏铺满（图片由 end.js 按当前卡片切换）
+   ============================================================ */
+
+#history {
+    position: relative;
+    overflow: hidden;
+    background-color: #2b0808;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 压暗背景，保证反白标题与卡片可读 */
+#history::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg,
+            rgba(24, 4, 4, 0.88) 0%,
+            rgba(139, 0, 0, 0.58) 42%,
+            rgba(24, 4, 4, 0.9) 100%);
+    z-index: 0;
+}
+
+#history>.module-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* 背景已经铺满整屏，标题改为反白 */
+#history .module-title {
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+#history .module-title::after {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* 窄屏：导航单行横向滚动，把高度让给整页翻页 */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+    }
+
+    .logo {
+        flex: 0 0 auto;
+        font-size: 16px;
+        gap: 2px;
+    }
+
+    .logo-brand {
+        font-size: 1.5em;
+    }
+
+    .logo-text {
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    nav {
+        margin-top: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        /* 右端淡出，提示还能继续横向滑动 */
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav ul {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2px;
+    }
+
+    nav li {
+        margin-left: 0;
+    }
+
+    nav a {
+        display: inline-block;
+        white-space: nowrap;
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+}
+
+/* ===================== 首页整屏轮播（主题横幅叠加在图片上） ===================== */
+#home {
+    min-height: calc(100vh - var(--header-h));
+    max-width: none;
+    /* 固定导航浮在页面上方，首页整体下移一个导航高度，正好占满一屏 */
+    margin: var(--header-h) 0 0;
+    padding: 0;
+}
+
+#home .carousel-section {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    height: calc(100vh - var(--header-h));
+    position: relative;
+}
+
+#home .carousel-section .section-title {
+    position: absolute;
+    top: clamp(12px, 2.6vh, 30px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 5;
+    color: #fff;
+    font-size: clamp(15px, 1.5vw, 22px);
+    letter-spacing: .2em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .55);
+}
+
+#home .carousel-section .section-title::after {
+    width: 60px;
+    background-color: rgba(255, 255, 255, .9);
+    bottom: -8px;
+}
+
+#home .carousel-container {
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#home .carousel,
+#home .carousel-item {
+    height: 100%;
+}
+
+#home .carousel-img {
+    height: 100%;
+    object-position: center 42%;
+}
+
+#home .carousel-caption {
+    padding: clamp(18px, 4vh, 46px) clamp(20px, 7vw, 120px);
+    background: linear-gradient(transparent, rgba(70, 0, 0, .88));
+}
+
+#home .carousel-caption h3 {
+    font-size: clamp(20px, 2.2vw, 34px);
+    margin-bottom: 6px;
+}
+
+#home .carousel-caption p {
+    font-size: clamp(14px, 1.2vw, 20px);
+}
+
+#home .carousel-btn {
+    z-index: 6;
+}
+
+#home .carousel-indicators {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(10px, 2.4vh, 28px);
+    margin: 0;
+    z-index: 6;
+}
+
+/* 叠加的主题横幅：只让按钮接收点击，其余透传给轮播 */
+#home .hello {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 clamp(20px, 5vw, 80px);
+    background: linear-gradient(rgba(60, 0, 0, .5), rgba(40, 0, 0, .3));
+    text-align: center;
+    pointer-events: none;
+}
+
+#home .hello-content {
+    max-width: 900px;
+}
+
+#home .hello h1 {
+    font-size: clamp(26px, 4.2vw, 64px);
+    line-height: 1.25;
+    margin: 0 0 clamp(14px, 2.6vh, 32px);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, .55);
+}
+
+#home .hello .cta-button {
+    pointer-events: auto;
+}
+
+/* ===================== 板块导语（与教育基地说明文字同款） ===================== */
+.module-intro {
+    padding-top: clamp(6px, 1.6vh, 20px);
+    font-size: clamp(14px, 1.2vw, 18px);
+    line-height: 1.7;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.module-intro p + p {
+    margin-top: .6em;
+}
+
+
+/* 导语在深色板块上的可读性 + 两个板块的空间分配 */
+#history .module-intro {
+    color: rgba(255, 255, 255, .94);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .7);
+}
+
+#history .module-title,
+#heroes .module-title {
+    margin-bottom: clamp(6px, 1.2vh, 14px);
+}
+
+#history .module-intro,
+#heroes .module-intro {
+    font-size: clamp(13px, 1.05vw, 16px);
+    line-height: 1.55;
+    padding-top: clamp(4px, 1vh, 12px);
+}
+
+#heroes .module-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(2px, .8vh, 8px);
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* 抽屉高度交给弹性布局：占满标题与导语之外的全部空间，窗口越高卡片越大 */
+#heroes {
+    height: calc(100vh - var(--header-h));
+    overflow: hidden;
+}
+
+#heroes .module-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+#heroes .module-title {
+    flex: 0 0 auto;
+}
+
+#heroes .heroes-drawer-container {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+
+/* 卡片内容超出时裁在卡片内部，避免溢到相邻卡片上 */
+#heroes .heroes-card {
+    overflow: hidden;
+}
+
+#heroes .heroes-card-image {
+    min-height: 70px;
 }

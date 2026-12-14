@@ -5,3 +5,11 @@ Thumbs.db
 # 编辑器配置
 .vscode/
 .idea/
+
+# 生成物：数据库由 node db/init_db.js 从 data/seed.json 重建，不入库
+*.db
+data/*.db
+
+# 个人文件：简历截图与面试资料，不随公开仓库发布
+resume_p1.png
+文档/

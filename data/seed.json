@@ -1,0 +1,398 @@
+{
+ "sections": [
+  {
+   "code": "home",
+   "title": "首页",
+   "subtitle": "传承红色基因，弘扬革命精神",
+   "sort": 10
+  },
+  {
+   "code": "history",
+   "title": "红色历史事件",
+   "subtitle": "时间轴上的江西",
+   "sort": 20
+  },
+  {
+   "code": "heroes",
+   "title": "英雄人物传记",
+   "subtitle": "江西籍抗日英烈",
+   "sort": 30
+  },
+  {
+   "code": "education",
+   "title": "红色教育基地",
+   "subtitle": "五处革命圣地",
+   "sort": 40
+  },
+  {
+   "code": "consulting",
+   "title": "红色文化咨询",
+   "subtitle": "常见问题解答",
+   "sort": 50
+  },
+  {
+   "code": "learning",
+   "title": "在线学习",
+   "subtitle": "六个学习方向",
+   "sort": 60
+  }
+ ],
+ "events": [
+  {
+   "period": "1922",
+   "title": "安源煤矿工人大罢工",
+   "summary": "",
+   "sort": 10
+  },
+  {
+   "period": "1927-1930",
+   "title": "武装斗争开端",
+   "summary": "",
+   "sort": 20
+  },
+  {
+   "period": "1931-1934",
+   "title": "苏区建设高峰",
+   "summary": "",
+   "sort": 30
+  },
+  {
+   "period": "1934-1936",
+   "title": "长征与精神淬炼",
+   "summary": "",
+   "sort": 40
+  }
+ ],
+ "heroes": [
+  {
+   "name": "周复",
+   "life": "1901—1943",
+   "portrait": "./img/周复.png",
+   "summary": "周复(1901—1943)，江西临川人。黄埔军校第三期毕业，后赴日本明治大学学习。抗日战争全面爆发后，任第一战区政治部中将主任。1939年，任鲁苏战区政治部中将主任。1940年，主持创办《阵中日报》，兼社长。1943年2月，率部驻守鲁东安丘西南，20日在张家沟西南城顶山与日军展开激战，伤亡惨重，陷入重围，21日晨亲率敢死队奋勇冲杀，壮烈牺牲。",
+   "sort": 10
+  },
+  {
+   "name": "朱赤",
+   "life": "1900—1937",
+   "portrait": "./img/朱赤.png",
+   "summary": "朱赤(1900—1937)，江西修水人。毕业于黄埔军校第三期步兵科。参加过北伐战争。1932年1月，参加淞沪抗战。后任团长。1937年8月，参加淞沪会战时，因战功晋升为陆军第八十八师第二六二旅少将旅长;12月，率部参加南京保卫战。12月11日，所部与日军主力激战，亲率敢死队与敌肉搏，保住了阵地;12日晨，日军猛攻雨花台阵地，又率部拼死抵抗，后与大部官兵在阵地壮烈殉国。",
+   "sort": 20
+  },
+  {
+   "name": "符竹庭",
+   "life": "1912-1943.11.26",
+   "portrait": "./img/符竹亭.png",
+   "summary": "符竹庭(1912-1943.11.26)，原名符宗仔，江西省广昌县人。1912年出生于江西省广昌县头陂镇边界村。家境贫寒，父母去世，靠祖母帮人做针线活的微薄收入维持生计。1927年秋，参加了游击队，并加入共产主义青年团。1928年参加了工农红军，曾任红一军团第二师政治部主任、八路军一一五师教导二旅政委，滨海区政委，1943年11月26日，在滨海军区机关驻地——赣榆县西北的黑林乡马旦头村遭遇日军，不幸身负重伤，经抢救无效牺牲，年仅31岁，安葬于江苏省赣榆县抗日山烈士陵园。",
+   "sort": 30
+  },
+  {
+   "name": "赖传湘",
+   "life": "",
+   "portrait": "./img/赖传湘.png",
+   "summary": "赖传湘，号镇之，1903年农历正月二十日出生于江西南康县东山乡马草村。兄弟4人，镇之排行第三，大哥传鸿、二哥传宾、四弟传江。传湘父母务农，家境颇贫，但仍望子成龙，省吃俭用让三个儿子读书。三子中只有传湘勤奋好学，成绩名列前茅。因而，父母就仅让传湘一人继续学业。后任国民革命军第190师中将副师长。1941年9月24日，在第二次长沙会战湖南梁家段同日军激战时，壮烈殉国。",
+   "sort": 40
+  }
+ ],
+ "bases": [
+  {
+   "name": "井冈山会师纪念馆",
+   "city": "江西井冈山",
+   "open_time": "08:00-17:30(全年开放)",
+   "price": "免费（部分景点需预约）",
+   "tags": "革命摇篮、红色圣地、5A景区",
+   "intro": "中国革命的摇篮，毛泽东、朱德等老一辈革命家在此创建了第一个农村革命根据地。",
+   "image": "./img/井冈山.jpg",
+   "sort": 10
+  },
+  {
+   "name": "延安革命纪念馆",
+   "city": "陕西延安",
+   "open_time": "09:00-17:00(周一闭馆)",
+   "price": "免费（凭身份证入馆）",
+   "tags": "革命圣地、中央驻地、文物丰富",
+   "intro": "中共中央在延安时期的革命活动中心，展示了延安时期党的光辉历程和伟大成就。",
+   "image": "./img/延安.jpg",
+   "sort": 20
+  },
+  {
+   "name": "西柏坡纪念馆",
+   "city": "河北平山",
+   "open_time": "08:30-17:00(节假日正常开放)",
+   "price": "免费（讲解服务需预约）",
+   "tags": "最后一个农村指挥所、三大战役指挥地、七届二中全会",
+   "intro": "解放战争时期中共中央所在地，党中央在此指挥了三大战役，召开了七届二中全会。",
+   "image": "./img/西柏坡.jpg",
+   "sort": 30
+  },
+  {
+   "name": "南昌八一起义纪念馆",
+   "city": "江西南昌",
+   "open_time": "09:00-17:30(16:30停止入馆)",
+   "price": "免费（需提前预约）",
+   "tags": "军旗升起的地方、革命军事主题、互动体验",
+   "intro": "纪念南昌起义这一中国共产党独立领导武装斗争的开端，是人民军队诞生的标志。",
+   "image": "./img/南昌八一起义.jpg",
+   "sort": 40
+  },
+  {
+   "name": "遵义会议纪念馆",
+   "city": "贵州遵义",
+   "open_time": "08:30-17:00(全年开放)",
+   "price": "免费（凭身份证参观）",
+   "tags": "历史转折点、会议旧址、4A景区",
+   "intro": "遵义会议是中国共产党历史上一个生死攸关的转折点，确立了毛泽东同志在党和红军中的领导地位。",
+   "image": "./img/遵义.jpg",
+   "sort": 50
+  }
+ ],
+ "consults": [
+  {
+   "category": "education",
+   "keywords": "井冈山 参观 预约",
+   "icon": "🏛️",
+   "question": "如何预约参观井冈山革命博物馆？",
+   "cat_label": "教育基地咨询",
+   "answer_title": "井冈山革命博物馆参观指南",
+   "answer": "<p><strong>预约方式：</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li>官方网站预约：访问井冈山革命博物馆官网</li>\n                                            <li>微信公众号：关注\"井冈山革命博物馆\"公众号</li>\n                                            <li>电话预约:0796-655-XXXX</li>\n                                        </ul>\n                                        <p><strong>开放时间：</strong>08:30-17:00(周一闭馆)</p>\n                                        <p><strong>建议游览时间：</strong>2-3小时</p>\n                                        <p><strong>温馨提示：</strong>请提前1-3天预约,节假日建议提前一周预约。</p>",
+   "contact": "<div class=\"consult-contact-item\">\n                                            <span class=\"consult-contact-icon\">🏛️</span>\n                                            <span>地址：江西省井冈山市茨坪镇</span>\n                                        </div>",
+   "sort": 10
+  },
+  {
+   "category": "history",
+   "keywords": "南昌起义 历史意义",
+   "icon": "🎖️",
+   "question": "南昌起义的历史意义是什么？",
+   "cat_label": "历史事件咨询",
+   "answer_title": "南昌起义的历史意义",
+   "answer": "<p><strong>南昌起义的历史意义：</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li><strong>打响了武装反抗的第一枪：</strong>南昌起义是中国共产党独立领导武装斗争的开始</li>\n                                            <li><strong>创建了人民军队：</strong>起义部队后来成为红军的重要力量</li>\n                                            <li><strong>确立了武装斗争方针：</strong>为后来的革命战争积累了宝贵经验</li>\n                                        </ul>\n                                        <p><strong>学习建议：</strong>建议阅读《南昌起义史》、《中国共产党简史》等相关书籍，或参观南昌八一起义纪念馆。</p>",
+   "contact": "<div class=\"consult-contact-item\">\n                                            <span class=\"consult-contact-icon\">📚</span>\n                                            <span>推荐书籍：《南昌起义史》、《中国共产党简史》</span>\n                                        </div>",
+   "sort": 20
+  },
+  {
+   "category": "tour",
+   "keywords": "红色旅游 线路推荐",
+   "icon": "🚌",
+   "question": "江西有哪些经典红色旅游线路？",
+   "cat_label": "红色旅游咨询",
+   "answer_title": "江西经典红色旅游线路推荐",
+   "answer": "<p><strong>经典线路一：井冈山革命圣地游</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li>井冈山革命博物馆 -> 黄洋界 -> 八角楼 -> 龙潭瀑布</li>\n                                            <li>建议天数:3-4天</li>\n                                            <li>特色：革命摇篮，自然风光</li>\n                                        </ul>\n                                        <p><strong>经典线路二：南昌红色记忆游</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li>南昌八一起义纪念馆 -> 新四军军部旧址 -> 江西省革命烈士纪念堂</li>\n                                            <li>建议天数:2天</li>\n                                            <li>特色：军旗升起的地方</li>\n                                        </ul>",
+   "contact": "",
+   "sort": 30
+  },
+  {
+   "category": "learning",
+   "keywords": "学习资料 党史",
+   "icon": "📖",
+   "question": "有哪些适合青少年学习的红色文化资料？",
+   "cat_label": "学习资料咨询",
+   "answer_title": "青少年红色文化学习资料推荐",
+   "answer": "<p><strong>适合青少年的红色文化资料：</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li><strong>书籍类：</strong>《少年英雄故事集》、《红色家书》、《写给青少年的党史》</li>\n                                            <li><strong>影视类：</strong>《闪闪的红星》、《小兵张嘎》、《长征》动画片</li>\n                                            <li><strong>在线资源：</strong>中国红色文化网、学习强国红色专题</li>\n                                            <li><strong>实践活动：</strong>红色教育基地参观、革命故事演讲比赛</li>\n                                        </ul>",
+   "contact": "<div class=\"consult-contact-item\">\n                                            <span class=\"consult-contact-icon\">🌐</span>\n                                            <span>推荐网站：中国红色文化网、学习强国平台</span>\n                                        </div>",
+   "sort": 40
+  },
+  {
+   "category": "other",
+   "keywords": "活动组织 志愿服务",
+   "icon": "🤝",
+   "question": "如何组织红色文化志愿服务活动？",
+   "cat_label": "其他咨询",
+   "answer_title": "红色文化志愿服务活动组织指南",
+   "answer": "<p><strong>组织步骤：</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li><strong>确定主题：</strong>如\"传承红色基因，服务革命老区\"</li>\n                                            <li><strong>联系基地：</strong>与红色教育基地协商志愿服务内容</li>\n                                            <li><strong>招募志愿者：</strong>通过学校、社区、社会组织招募</li>\n                                            <li><strong>培训准备：</strong>进行红色文化知识和志愿服务技能培训</li>\n                                            <li><strong>活动实施：</strong>有序开展讲解、引导、维护等服务</li>\n                                            <li><strong>总结反馈：</strong>收集反馈，总结经验</li>\n                                        </ul>",
+   "contact": "<div class=\"consult-contact-item\">\n                                            <span class=\"consult-contact-icon\">📞</span>\n                                            <span>志愿服务咨询：江西省志愿者协会 0791-12355</span>\n                                        </div>",
+   "sort": 50
+  },
+  {
+   "category": "education",
+   "keywords": "研学 学生团体",
+   "icon": "🎒",
+   "question": "学校组织红色研学活动需要注意什么？",
+   "cat_label": "教育基地咨询",
+   "answer_title": "学校红色研学活动组织要点",
+   "answer": "<p><strong>前期准备：</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li><strong>制定详细计划：</strong>包括行程、时间、内容、预算等</li>\n                                            <li><strong>安全预案：</strong>制定安全预案，购买保险</li>\n                                            <li><strong>联系协调：</strong>与教育基地、交通、住宿等提前联系</li>\n                                            <li><strong>学生准备：</strong>进行行前教育，明确纪律要求</li>\n                                        </ul>\n                                        <p><strong>活动内容设计：</strong></p>\n                                        <ul class=\"consult-answer-list\">\n                                            <li>参观革命遗址和纪念馆</li>\n                                            <li>聆听革命故事和专题讲座</li>\n                                            <li>组织讨论和心得分享</li>\n                                            <li>开展相关主题实践活动</li>\n                                        </ul>\n                                        <p><strong>特别提醒：</strong>研学活动应以教育为主，避免形式主义，注重实效。</p>",
+   "contact": "",
+   "sort": 60
+  }
+ ],
+ "study": [
+  {
+   "id": 1,
+   "direction": "党史学习",
+   "color": "#8B0000",
+   "share": 25,
+   "description": "系统学习中国共产党的发展历程、重要会议和理论成果",
+   "items": [
+    {
+     "title": "中共一大到二十大",
+     "icon": "📚",
+     "description": "全面了解中国共产党历次全国代表大会的重要决策和历史意义",
+     "duration": "2小时",
+     "type": "视频课程"
+    },
+    {
+     "title": "马克思主义中国化",
+     "icon": "🎓",
+     "description": "学习毛泽东思想、邓小平理论等重要思想理论体系",
+     "duration": "1.5小时",
+     "type": "图文教程"
+    },
+    {
+     "title": "党章党规学习",
+     "icon": "📖",
+     "description": "深入理解中国共产党章程和党内法规制度",
+     "duration": "1小时",
+     "type": "互动测试"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "direction": "革命精神",
+   "color": "#B22222",
+   "share": 20,
+   "description": "学习井冈山精神、长征精神、延安精神等革命精神内涵",
+   "items": [
+    {
+     "title": "井冈山精神解读",
+     "icon": "⛰️",
+     "description": "了解井冈山革命根据地的创立和井冈山精神的核心要义",
+     "duration": "1.5小时",
+     "type": "纪录片"
+    },
+    {
+     "title": "长征精神传承",
+     "icon": "🚶",
+     "description": "跟随长征路线图，学习长征中的英雄事迹和精神内涵",
+     "duration": "2小时",
+     "type": "互动地图"
+    },
+    {
+     "title": "延安精神学习",
+     "icon": "🏛️",
+     "description": "延安时期党的建设和革命精神形成过程",
+     "duration": "1小时",
+     "type": "音频课程"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "direction": "英雄事迹",
+   "color": "#DC143C",
+   "share": 18,
+   "description": "学习革命英雄的光辉事迹和崇高品质",
+   "items": [
+    {
+     "title": "江西籍革命英雄",
+     "icon": "⭐",
+     "description": "方志敏、刘英等江西籍革命先烈的英雄事迹",
+     "duration": "1小时",
+     "type": "故事集"
+    },
+    {
+     "title": "抗日英雄谱",
+     "icon": "🎖️",
+     "description": "抗日战争时期涌现的英雄人物和事迹",
+     "duration": "1.5小时",
+     "type": "图文展"
+    },
+    {
+     "title": "英雄人物访谈录",
+     "icon": "🎤",
+     "description": "老红军、老战士的口述历史访谈",
+     "duration": "45分钟",
+     "type": "视频访谈"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "direction": "红色经典",
+   "color": "#FF4500",
+   "share": 17,
+   "description": "阅读红色经典文学作品，观看革命题材影视作品",
+   "items": [
+    {
+     "title": "红色经典阅读",
+     "icon": "📕",
+     "description": "《红岩》、《青春之歌》等经典文学作品导读",
+     "duration": "2小时",
+     "type": "电子书"
+    },
+    {
+     "title": "革命电影赏析",
+     "icon": "🎬",
+     "description": "《建党伟业》、《长征》等经典革命电影深度解读",
+     "duration": "1.5小时",
+     "type": "影视赏析"
+    },
+    {
+     "title": "红色歌曲教唱",
+     "icon": "🎵",
+     "description": "学习《没有共产党就没有新中国》等经典红歌",
+     "duration": "45分钟",
+     "type": "音乐课"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "direction": "实践教育",
+   "color": "#FF6347",
+   "share": 15,
+   "description": "虚拟参观红色教育基地，参与在线实践活动",
+   "items": [
+    {
+     "title": "虚拟红色旅游",
+     "icon": "🏞️",
+     "description": "3D虚拟参观井冈山、延安等革命圣地",
+     "duration": "1小时",
+     "type": "VR体验"
+    },
+    {
+     "title": "在线知识竞赛",
+     "icon": "🏆",
+     "description": "参与红色文化知识在线答题竞赛",
+     "duration": "30分钟",
+     "type": "互动竞赛"
+    },
+    {
+     "title": "学习心得分享",
+     "icon": "💬",
+     "description": "在线提交学习心得，与其他学员交流讨论",
+     "duration": "自由时间",
+     "type": "论坛互动"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "direction": "政策理论",
+   "color": "#FF7F50",
+   "share": 5,
+   "description": "学习党的最新政策理论和重要会议精神",
+   "items": [
+    {
+     "title": "最新政策解读",
+     "icon": "📰",
+     "description": "党和国家最新政策文件的深度解读",
+     "duration": "1小时",
+     "type": "专家讲座"
+    },
+    {
+     "title": "重要会议精神",
+     "icon": "🏛️",
+     "description": "学习近期重要会议精神和工作部署",
+     "duration": "45分钟",
+     "type": "图文解析"
+    },
+    {
+     "title": "理论文章选读",
+     "icon": "📝",
+     "description": "精选重要理论文章和评论员文章",
+     "duration": "30分钟",
+     "type": "阅读材料"
+    }
+   ]
+  }
+ ]
+}
